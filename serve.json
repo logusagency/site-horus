@@ -1,7 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/dev", "destination": "/dev.html" },
-    { "source": "/medicos", "destination": "/medicos.html" },
-    { "source": "/formulario", "destination": "/formulario.html" }
-  ]
-}

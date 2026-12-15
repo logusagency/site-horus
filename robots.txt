@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /legado/
+
+Sitemap: https://horuscnt.com.br/sitemap.xml

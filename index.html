@@ -1,212 +1,20 @@
-<html lang="pt-BR" class="scroll-smooth"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hórus - Gestão Financeira e Contábil</title>
-    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --mouse-x: 0px;
-            --mouse-y: 0px;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* Animations */
-        @keyframes slideDownLetter {
-            0% { transform: translateY(-120%); opacity: 0; }
-            100% { transform: translateY(0); opacity: 1; }
-        }
-
-        .clip-text-container {
-            display: inline-flex;
-            overflow: hidden;
-            vertical-align: bottom;
-        }
-
-        .animate-letter {
-            display: inline-block;
-            transform: translateY(-120%);
-            opacity: 0;
-            animation: slideDownLetter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 30s linear infinite;
-        }
-
-        @keyframes sonar {
-            0% { transform: scale(1); opacity: 0.8; }
-            100% { transform: scale(2.5); opacity: 0; }
-        }
-
-        .sonar-ring {
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            border: 1px solid currentColor;
-            animation: sonar 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-            pointer-events: none;
-        }
-
-        /* Flashlight Effect */
-        .card-flashlight {
-            position: relative;
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            overflow: hidden;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .dark-section .card-flashlight {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .card-flashlight::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.6), transparent 40%);
-            z-index: 0;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-        }
-
-        .dark-section .card-flashlight::before {
-            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 40%);
-        }
-
-        .card-flashlight::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            padding: 1px;
-            border-radius: inherit;
-            background: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(0, 0, 0, 0.1), transparent 40%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            z-index: 1;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-        }
-
-        .dark-section .card-flashlight::after {
-            background: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.3), transparent 40%);
-        }
-
-        .card-flashlight:hover::before,
-        .card-flashlight:hover::after {
-            opacity: 1;
-        }
-
-        /* SVG Flow Animations */
-        @keyframes flow-custom {
-            to { stroke-dashoffset: -1000; }
-        }
-        .animate-flow-custom {
-            animation: flow-custom 10s linear infinite;
-        }
-        
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Galeria da equipe */
-        .equipe-photo {
-            position: relative;
-            overflow: hidden;
-            border-radius: 1.5rem;
-            background: #f4f4f5;
-            isolation: isolate;
-        }
-        .equipe-photo button {
-            display: block;
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            border: 0;
-            background: none;
-            cursor: zoom-in;
-            color: inherit;
-        }
-        .equipe-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .equipe-photo button:hover img,
-        .equipe-photo button:focus-visible img {
-            transform: scale(1.03);
-        }
-        .equipe-photo button:focus-visible {
-            outline: 2px solid #b89818;
-            outline-offset: 3px;
-        }
-        .equipe-lightbox {
-            padding: 0;
-            border: 0;
-            background: transparent;
-            max-width: min(96vw, 1100px);
-            max-height: 92vh;
-        }
-        .equipe-lightbox::backdrop {
-            background: rgba(24, 24, 27, 0.82);
-            backdrop-filter: blur(8px);
-        }
-        .equipe-lightbox img {
-            display: block;
-            max-width: 96vw;
-            max-height: 88vh;
-            width: auto;
-            height: auto;
-            margin: 0 auto;
-            border-radius: 1rem;
-        }
-        .equipe-lightbox-close {
-            position: fixed;
-            top: 1.25rem;
-            right: 1.25rem;
-            z-index: 2;
-            width: 2.5rem;
-            height: 2.5rem;
-            border: 0;
-            border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.92);
-            color: #18181b;
-            font-size: 1.5rem;
-            line-height: 1;
-            cursor: pointer;
-        }
-        .equipe-lightbox-close:focus-visible {
-            outline: 2px solid #b89818;
-            outline-offset: 3px;
-        }
-    </style>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hórus · Contabilidade para empresas de serviço</title>
+<meta name="description" content="Contabilidade digital para empresas de serviço. Você fala com humanos, não com robôs. Abertura de CNPJ, troca de contabilidade e certificado digital com emissão imediata. Atendimento por mensagem no Brasil inteiro.">
+<link rel="canonical" href="https://horuscnt.com.br/">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="/public/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/public/img/favicon-32.png"><link rel="apple-touch-icon" href="/public/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Hórus · Contabilidade para empresas de serviço">
+<meta property="og:description" content="Você fala com humanos, não com robôs. Manda uma mensagem e a gente responde.">
+<meta property="og:url" content="https://horuscnt.com.br/">
+<meta property="og:site_name" content="Hórus"><meta property="og:image" content="https://horuscnt.com.br/public/og-horus.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hórus, contabilidade para empresas de serviço">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hórus · Contabilidade para empresas de serviço"><meta name="twitter:description" content="Você fala com humanos, não com robôs. Manda uma mensagem e a gente responde."><meta name="twitter:image" content="https://horuscnt.com.br/public/og-horus.png"><meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "AccountingService", "name": "Hórus Gestão Financeira e Contábil", "alternateName": "Hórus", "url": "https://horuscnt.com.br/", "logo": "https://horuscnt.com.br/public/img/icon-512.png", "image": "https://horuscnt.com.br/public/og-horus.png", "telephone": "+55 35 99760-8870", "vatID": "48.573.929/0001-36", "areaServed": "BR", "description": "Contabilidade digital para empresas de serviço, com atendimento por mensagem.", "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/horus.cnt/"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+55 35 99760-8870", "availableLanguage": "pt-BR", "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como a Hórus atende?", "acceptedAnswer": {"@type": "Answer", "text": "Por mensagem, no WhatsApp. Quem responde é uma pessoa da equipe."}}, {"@type": "Question", "name": "Atendem o Brasil inteiro?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O atendimento é digital, para empresas de todo o país."}}, {"@type": "Question", "name": "Quero trocar de contabilidade. Como começa?", "acceptedAnswer": {"@type": "Answer", "text": "Com uma mensagem contando a sua situação. A gente explica o caminho, passo a passo."}}, {"@type": "Question", "name": "Como funciona o certificado digital?", "acceptedAnswer": {"@type": "Answer", "text": "É a sua assinatura na internet. Na Hórus, a emissão é imediata."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do seu caso. Conte o que você precisa e enviamos a proposta."}}, {"@type": "Question", "name": "A Hórus é uma contabilidade registrada?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. CRC MG-017075/O-5, com responsável técnico CRC MG-120105/O-3."}}]}]</script>
     <!-- Umami (Logus): sem cookies; URL limpa antes do envio -->
     <script>
       /* Limpa a URL antes de enviar: troca ids por :id, tira o # e mantém só parâmetros de campanha. */
@@ -238,892 +46,351 @@
       data-domains="horuscnt.com.br,www.horuscnt.com.br,app.horuscnt.com.br"
       data-exclude-hash="true"
       data-before-send="logusUmami"></script>
+<script src="/public/horus-config.js"></script>
+
+<link rel="preload" href="/public/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/public/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/public/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/public/fonts/inter-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/public/fonts/inter-latin-500-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(/public/fonts/inter-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(/public/fonts/inter-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/public/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/public/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+/* Plano: grafite #09090b, ouro #e8c547, ouro escuro #b89818, creme #f3e3a3, papel #fafafa, verde #1f6f4f. Inter (texto) + Instrument Serif itálico (segunda linha dos títulos). Ousadia num lugar só: a abertura com a pirâmide. */
+:root{color-scheme:light;--g:#09090b;--ink:#070708;--gold:#e8c547;--gold2:#b89818;--cream:#f3e3a3;--paper:#fafafa;--green:#1f6f4f;--fg:#18181b;--sub:#3f3f46;--pad:clamp(20px,5vw,56px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .9s ease,color .9s ease}
+body.dk{--fg:#fafafa;--sub:#c9c9cf}
+.mk{display:block;width:fit-content;background:linear-gradient(transparent 60%,var(--gold) 60% 92%,transparent 92%);padding:0 .06em}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:18px 32px;font:600 18px/1 Inter;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.h2{font-size:clamp(36px,5.6vw,76px);font-weight:700;letter-spacing:-.04em;line-height:.98;max-width:16ch}
+.h2 .serif{display:block;font-size:1.04em;letter-spacing:-.02em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.skip{position:fixed;left:16px;top:-80px;z-index:400;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:12px 20px;font:600 15px Inter;text-decoration:none;transition:top .2s}.skip:focus{top:12px}
+nav .ncta{display:inline-flex;align-items:center;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:9px 18px;font:600 14px/1 Inter;text-decoration:none;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+nav .rt{display:flex;align-items:center;gap:28px}
+@media(max-width:900px){nav .rt{gap:0}}
+#ck{position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:350;max-width:560px;margin:0 auto;background:#fff;color:#18181b;border:2px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--gold);padding:18px 20px;display:none;font:400 14px/1.5 Inter}
+#ck.on{display:block}#ck p{margin:0 0 12px}#ck a{color:inherit;font-weight:600}
+#ck .r{display:flex;gap:10px;flex-wrap:wrap}#ck button{font:600 14px Inter;border:2px solid var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;background:#fff;color:var(--ink)}#ck button.ok{background:var(--gold)}
+body.dk #ck{background:#fff}
+footer a{color:#e4e4e7}footer .lk{margin-top:6px}footer button.lk2{background:none;border:0;color:#e4e4e7;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+</style>
 </head>
-<body class="bg-zinc-50 text-zinc-900 selection:bg-[#b89818] selection:text-white overflow-x-hidden">
-
-    <!-- Grid Background -->
-    <div class="fixed inset-0 pointer-events-none z-[-1] opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
-
-    <!-- Navigation -->
-    <nav class="absolute top-0 w-full z-40 py-6 border-b border-zinc-200/50 bg-white/50 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2 group">
-                <img src="public/logo.png" alt="Hórus Logo" class="h-8 w-auto transition-transform group-hover:scale-105">
-            </a>
-            <div class="hidden md:flex items-center gap-8 text-sm font-normal text-zinc-500">
-                <a href="#inicio" class="hover:text-zinc-900 transition-colors">Início</a>
-                <a href="#servicos" class="hover:text-zinc-900 transition-colors">Nossos Serviços</a>
-                <a href="#parceiros" class="hover:text-zinc-900 transition-colors">Parceiros</a>
-                <a href="#contato" class="hover:text-zinc-900 transition-colors">Contato</a>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="https://vip.acessorias.com/horusgfc" class="hidden md:block text-sm font-normal text-zinc-500 hover:text-zinc-900 transition-colors">Área VIP</a>
-                <a href="https://onvio.com.br/clientcenter/pt/auth?r=%2Fhome" class="bg-zinc-900 text-white px-4 py-2 rounded-full text-xs font-medium hover:bg-[#b89818] transition-colors hidden md:block">
-                    Portal do Cliente
-                </a>
-                <button id="hamburger-btn" onclick="toggleMobileMenu()" class="text-zinc-500 hover:text-zinc-900 transition-colors md:hidden" aria-label="Abrir menu">
-                    <iconify-icon id="hamburger-icon" icon="solar:hamburger-menu-linear" class="text-2xl"></iconify-icon>
-                    <iconify-icon id="close-icon" icon="solar:close-circle-linear" class="text-2xl hidden"></iconify-icon>
-                </button>
-            </div>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md border-b border-zinc-200 shadow-lg">
-            <div class="px-6 py-6 flex flex-col gap-4">
-                <a href="#inicio" onclick="closeMobileMenu()" class="text-zinc-700 hover:text-[#b89818] transition-colors py-2 font-medium">Início</a>
-                <a href="#servicos" onclick="closeMobileMenu()" class="text-zinc-700 hover:text-[#b89818] transition-colors py-2 font-medium">Nossos Serviços</a>
-                <a href="#parceiros" onclick="closeMobileMenu()" class="text-zinc-700 hover:text-[#b89818] transition-colors py-2 font-medium">Parceiros</a>
-                <a href="#contato" onclick="closeMobileMenu()" class="text-zinc-700 hover:text-[#b89818] transition-colors py-2 font-medium">Contato</a>
-                <a href="https://vip.acessorias.com/horusgfc" onclick="closeMobileMenu()" class="text-zinc-700 hover:text-[#b89818] transition-colors py-2 font-medium">Área VIP</a>
-                <a href="https://onvio.com.br/clientcenter/pt/auth?r=%2Fhome" onclick="closeMobileMenu()" class="inline-flex justify-center bg-zinc-900 text-white px-4 py-3 rounded-full text-sm font-medium hover:bg-[#b89818] transition-colors mt-2">Portal do Cliente</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="inicio" class="relative min-h-[100svh] md:min-h-[90vh] py-24 md:pt-48 md:pb-24 flex flex-col justify-center items-center overflow-hidden">
-        
-        <!-- Abstract Glows -->
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#b89818]/10 blur-[100px] rounded-full pointer-events-none"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-zinc-400/10 blur-[120px] rounded-full pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10 text-center flex flex-col items-center">
-            
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 bg-white text-xs font-medium text-zinc-500 mb-10 shadow-sm">
-                <span>Precisa abrir sua empresa ou quer uma contabilidade rápida e ágil?</span>
-            </div>
-
-            <p class="text-2xl md:text-4xl lg:text-5xl font-light text-zinc-600 mb-4 tracking-tight">A contabilidade da hórus</p>
-            
-            <h1 class="text-6xl md:text-8xl lg:text-9xl font-light tracking-tighter leading-[0.9] mb-8 flex justify-center flex-wrap gap-x-4 md:gap-x-6">
-                <span class="flex">
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.1s;">R</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.15s;">e</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.2s;">s</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.25s;">o</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.3s;">l</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.35s;">v</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.4s;">e</span></span>
-                </span>
-                <span class="flex text-zinc-300">
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.45s;">e</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.5s;">m</span></span>
-                </span>
-                <span class="flex">
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.55s;">M</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.6s;">i</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.65s;">n</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.7s;">u</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.75s;">t</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.8s;">o</span></span>
-                    <span class="clip-text-container"><span class="animate-letter" style="animation-delay: 0.85s;">s</span></span>
-                </span>
-                <span class="hidden lg:flex text-2xl lg:text-4xl xl:text-5xl font-light text-zinc-900 tracking-tighter leading-[0.9] items-center lg:whitespace-nowrap">O que o mercado costuma levar semanas para entregar</span>
-            </h1>
-            <p class="lg:hidden text-2xl md:text-4xl lg:text-5xl font-light text-zinc-900 tracking-tighter mb-4 max-w-5xl mx-auto leading-tight text-center">O que o mercado costuma levar semanas para entregar</p>
-
-            <p class="text-sm md:text-lg lg:text-xl text-zinc-500 font-light max-w-2xl mx-auto mb-12 leading-snug md:leading-relaxed tracking-tight">
-                Abertura de CNPJ, contabilidade mensal, certificado digital na hora e suporte humano que atende quando você precisa. Em todo o Brasil.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center gap-4 mb-4">
-                <button onclick="openModal('abrir')" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#b89818] transition-colors shadow-sm cursor-pointer">
-                    <span>Quero abrir minha empresa</span>
-                    <iconify-icon icon="solar:arrow-right-up-linear" class="text-lg"></iconify-icon>
-                </button>
-                <button onclick="openModal('conhecer')" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-white text-zinc-900 border border-zinc-200 px-6 py-3 rounded-full text-sm font-medium hover:bg-zinc-50 transition-colors shadow-sm cursor-pointer">
-                    Quero uma contabilidade rápida e ágil
-                </button>
-            </div>
-            <div class="flex flex-col sm:flex-row items-center gap-3 mb-4">
-                <a href="/medicos" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-white/60 text-zinc-600 border border-zinc-200 px-5 py-2.5 rounded-full text-sm font-medium hover:text-[#b89818] hover:border-[#b89818]/40 transition-colors shadow-sm">
-                    <iconify-icon icon="solar:stethoscope-linear" class="text-lg"></iconify-icon>
-                    <span>Eu sou médico</span>
-                    <iconify-icon icon="solar:arrow-right-up-linear" class="text-base"></iconify-icon>
-                </a>
-                <a href="/dev" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-white/60 text-zinc-600 border border-zinc-200 px-5 py-2.5 rounded-full text-sm font-medium hover:text-[#b89818] hover:border-[#b89818]/40 transition-colors shadow-sm">
-                    <iconify-icon icon="solar:code-linear" class="text-lg"></iconify-icon>
-                    <span>Eu sou dev</span>
-                    <iconify-icon icon="solar:arrow-right-up-linear" class="text-base"></iconify-icon>
-                </a>
-            </div>
-            <p class="text-xs font-medium text-zinc-400 mt-2">Atendimento humano. Sem robô. Sem fila.</p>
-        </div>
-    </section>
-
-    <!-- Trusted By Logos -->
-    <section id="parceiros" class="py-12 border-y border-zinc-200/50 bg-white/50 backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <p class="text-center text-xs font-medium text-zinc-400 uppercase tracking-widest mb-8">Empresas em todo o Brasil já confiam na Hórus para cuidar da contabilidade</p>
-            <p class="text-center text-sm font-light text-zinc-500 max-w-2xl mx-auto mb-4">Especialistas em contabilidade para empresas de serviço e profissionais que precisam de agilidade, segurança e suporte real.</p>
-            <p class="text-center text-xs font-medium text-zinc-400 uppercase tracking-widest mb-6">Atendemos clientes em diferentes segmentos:</p>
-            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-700 text-lg font-light tracking-tight">
-                <div class="hover:opacity-100 transition-opacity flex items-center gap-2 hover:text-[#b89818]"><iconify-icon icon="solar:stethoscope-linear" class="text-2xl"></iconify-icon> Médicos</div>
-                <div class="hover:opacity-100 transition-opacity flex items-center gap-2 hover:text-[#b89818]"><iconify-icon icon="solar:scale-linear" class="text-2xl"></iconify-icon> Advogados</div>
-                <div class="hover:opacity-100 transition-opacity flex items-center gap-2 hover:text-[#b89818]"><iconify-icon icon="solar:pen-new-square-linear" class="text-2xl"></iconify-icon> Arquitetos</div>
-                <div class="hover:opacity-100 transition-opacity flex items-center gap-2 hidden sm:flex hover:text-[#b89818]"><iconify-icon icon="mdi:hard-hat" class="text-2xl"></iconify-icon> Engenheiros</div>
-                <div class="hover:opacity-100 transition-opacity flex items-center gap-2 hidden md:flex hover:text-[#b89818]"><iconify-icon icon="solar:code-linear" class="text-2xl"></iconify-icon> Desenvolvedores</div>
-            </div>
-            <p class="text-center text-sm font-light text-zinc-400 mt-8">Empresas que precisam que a contabilidade funcione e não atrapalhe.</p>
-        </div>
-    </section>
-
-    <!-- Marquee -->
-    <section class="relative overflow-hidden bg-zinc-950 text-white py-10">
-        <div class="absolute top-0 left-0 z-10 h-full w-32 bg-gradient-to-r from-zinc-950 to-transparent pointer-events-none"></div>
-        <div class="absolute top-0 right-0 z-10 h-full w-32 bg-gradient-to-l from-zinc-950 to-transparent pointer-events-none"></div>
-        <div class="animate-marquee flex items-center gap-12 text-3xl md:text-5xl font-light tracking-tighter whitespace-nowrap opacity-80">
-            <span>Contabilidade Inteligente</span>
-            <iconify-icon icon="solar:asterisk-circle-linear" class="text-2xl text-[#b89818]"></iconify-icon>
-            <span>Suporte Humano Real</span>
-            <iconify-icon icon="solar:asterisk-circle-linear" class="text-2xl text-[#b89818]"></iconify-icon>
-            <span>Certificado em Minutos</span>
-            <iconify-icon icon="solar:asterisk-circle-linear" class="text-2xl text-[#b89818]"></iconify-icon>
-            <span>Contabilidade Inteligente</span>
-            <iconify-icon icon="solar:asterisk-circle-linear" class="text-2xl text-[#b89818]"></iconify-icon>
-            <span>Suporte Humano Real</span>
-            <iconify-icon icon="solar:asterisk-circle-linear" class="text-2xl text-[#b89818]"></iconify-icon>
-            <span>Certificado em Minutos</span>
-            <iconify-icon icon="solar:asterisk-circle-linear" class="text-2xl text-[#b89818]"></iconify-icon>
-        </div>
-    </section>
-
-    <!-- Equipe / prova social -->
-    <section id="equipe" class="py-32 bg-zinc-50 border-t border-zinc-100">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="mb-16">
-                <p class="text-xs uppercase tracking-widest text-zinc-400 mb-6">A equipe</p>
-                <h2 class="text-4xl md:text-5xl tracking-tighter font-light mb-6">Quem cuida da sua contabilidade</h2>
-                <p class="text-lg text-zinc-500 font-light max-w-xl">A Hórus é feita de gente. Aqui está o time, no escritório, pronto para atender quando você precisa.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
-                <figure class="equipe-photo md:col-span-7 aspect-[3/4]">
-                    <button type="button" data-equipe-src="/public/equipe/fachada-01.webp" data-equipe-alt="Equipe da Hórus Gestão Financeira e Contábil posada na entrada do escritório, sob a placa da empresa." aria-label="Equipe da Hórus Gestão Financeira e Contábil posada na entrada do escritório, sob a placa da empresa.">
-                        <picture>
-                            <source type="image/webp" srcset="/public/equipe/fachada-01-sm.webp 640w, /public/equipe/fachada-01.webp 1086w" sizes="(min-width: 768px) 58vw, 100vw">
-                            <source type="image/jpeg" srcset="/public/equipe/fachada-01-sm.jpg 640w, /public/equipe/fachada-01.jpg 1086w" sizes="(min-width: 768px) 58vw, 100vw">
-                            <img src="/public/equipe/fachada-01-sm.jpg" alt="Equipe da Hórus Gestão Financeira e Contábil posada na entrada do escritório, sob a placa da empresa." width="1086" height="1448" loading="lazy" decoding="async">
-                        </picture>
-                    </button>
-                </figure>
-                <figure class="equipe-photo md:col-span-5 aspect-[3/4] md:aspect-auto md:h-full">
-                    <button type="button" data-equipe-src="/public/equipe/escritorio-01.webp" data-equipe-alt="Equipe da Hórus reunida em torno da mesa do escritório, com computadores e o logo da empresa na parede." aria-label="Equipe da Hórus reunida em torno da mesa do escritório, com computadores e o logo da empresa na parede.">
-                        <picture>
-                            <source type="image/webp" srcset="/public/equipe/escritorio-01-sm.webp 640w, /public/equipe/escritorio-01.webp 853w" sizes="(min-width: 768px) 40vw, 100vw">
-                            <source type="image/jpeg" srcset="/public/equipe/escritorio-01-sm.jpg 640w, /public/equipe/escritorio-01.jpg 853w" sizes="(min-width: 768px) 40vw, 100vw">
-                            <img src="/public/equipe/escritorio-01-sm.jpg" alt="Equipe da Hórus reunida em torno da mesa do escritório, com computadores e o logo da empresa na parede." width="853" height="1280" loading="lazy" decoding="async">
-                        </picture>
-                    </button>
-                </figure>
-                <figure class="equipe-photo md:col-span-12 aspect-[16/10] md:aspect-[21/9]">
-                    <button type="button" data-equipe-src="/public/equipe/escritorio-02.webp" data-equipe-alt="Equipe da Hórus trabalhando lado a lado no escritório, em mesas com computadores e o logo da empresa ao fundo." aria-label="Equipe da Hórus trabalhando lado a lado no escritório, em mesas com computadores e o logo da empresa ao fundo.">
-                        <picture>
-                            <source type="image/webp" srcset="/public/equipe/escritorio-02-sm.webp 640w, /public/equipe/escritorio-02.webp 1280w" sizes="100vw">
-                            <source type="image/jpeg" srcset="/public/equipe/escritorio-02-sm.jpg 640w, /public/equipe/escritorio-02.jpg 1280w" sizes="100vw">
-                            <img src="/public/equipe/escritorio-02-sm.jpg" alt="Equipe da Hórus trabalhando lado a lado no escritório, em mesas com computadores e o logo da empresa ao fundo." width="1280" height="853" loading="lazy" decoding="async">
-                        </picture>
-                    </button>
-                </figure>
-            </div>
-        </div>
-    </section>
-
-    <!-- Problem Section (Bloco 03) -->
-    <section class="py-32 bg-white border-t border-zinc-100">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="mb-16">
-                <p class="text-xs uppercase tracking-widest text-zinc-400 mb-6">Por que as pessoas chegam até a Hórus</p>
-                <h2 class="text-4xl md:text-5xl tracking-tighter font-light mb-6">"Eu quero uma contabilidade que funcione quando eu preciso com agilidade, clareza e suporte real."</h2>
-                <p class="text-lg text-zinc-500 font-light max-w-xl">Todos os dias, empresários chegam até a Hórus buscando algo que parece simples: agilidade, organização e atendimento quando precisam.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="lg:col-span-2 card-flashlight rounded-3xl p-8 shadow-sm">
-                    <div class="relative z-10">
-                        <iconify-icon icon="solar:timer-linear" class="text-3xl text-[#b89818] mb-6 block"></iconify-icon>
-                        <p class="text-lg font-light italic text-zinc-700 mb-4">"Na Hórus, quando você precisa, está pronto."</p>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">Na Hórus, quando você precisa de um documento, ele já está no app. Quando liga, alguém atende. Quando pede algo, recebe em minutos. Esse é o nosso padrão.</p>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="card-flashlight rounded-3xl p-8 shadow-sm">
-                    <div class="relative z-10">
-                        <iconify-icon icon="solar:building-linear" class="text-3xl text-[#b89818] mb-6 block"></iconify-icon>
-                        <p class="text-lg font-light italic text-zinc-700 mb-4">"Quero abrir empresa, mas não sei por onde começar e tenho medo de errar no enquadramento."</p>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">É comum profissionais perderem oportunidades por não terem CNPJ pronto a tempo. Na Hórus, a abertura acontece em dias — pra você não perder a próxima proposta.</p>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="card-flashlight rounded-3xl p-8 shadow-sm">
-                    <div class="relative z-10">
-                        <iconify-icon icon="solar:phone-cross-linear" class="text-3xl text-[#b89818] mb-6 block"></iconify-icon>
-                        <p class="text-lg font-light italic text-zinc-700 mb-4">"Preciso de agilidade e suporte acessível para minha empresa."</p>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">Na Hórus, demonstrações financeiras ficam disponíveis no app. Quando o banco pede algo, o cliente abre o celular e resolve em minutos — sem esperar, sem depender de ninguém.</p>
-                    </div>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="card-flashlight rounded-3xl p-8 shadow-sm">
-                    <div class="relative z-10">
-                        <iconify-icon icon="solar:document-text-linear" class="text-3xl text-[#b89818] mb-6 block"></iconify-icon>
-                        <p class="text-lg font-light italic text-zinc-700 mb-4">"Abri meu CNPJ por conta própria e quero ter certeza de que está tudo organizado."</p>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">É comum empresários que abrem sozinhos escolherem o enquadramento errado e só descobrirem quando já gerou custo. Na Hórus, o enquadramento é definido pela equipe desde o primeiro dia.</p>
-                    </div>
-                </div>
-
-                <!-- Card 5 -->
-                <div class="card-flashlight rounded-3xl p-8 shadow-sm">
-                    <div class="relative z-10">
-                        <iconify-icon icon="solar:bill-cross-linear" class="text-3xl text-[#b89818] mb-6 block"></iconify-icon>
-                        <p class="text-lg font-light italic text-zinc-700 mb-4">"Quero uma contabilidade que cumpra prazos e me dê segurança."</p>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">Na Hórus, documentos como balanço patrimonial ficam disponíveis no app. Quando o banco pede, o cliente tem na hora. Sem atraso, sem documento vencido.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Segmentation + CTA (Bloco 04) -->
-    <section class="py-32 bg-zinc-50 border-t border-zinc-100">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-7xl mx-auto px-6 lg:px-8">
-            <!-- Left column -->
-            <div>
-                <p class="text-xs uppercase tracking-widest text-zinc-400 mb-4">Quer abrir seu CNPJ?</p>
-                <h3 class="text-3xl font-light tracking-tighter mb-6">Do zero ao CNPJ pronto. Você foca no que sabe fazer.</h3>
-                <p class="text-zinc-500 font-light leading-relaxed mb-8">Você não precisa entender de contabilidade. A gente escolhe o tipo certo de empresa para o seu perfil, abre tudo, emite seu certificado digital na hora e te acompanha desde o dia 1. A parte chata é com a gente.</p>
-                <button onclick="openModal('abrir')" class="inline-flex items-center gap-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#b89818] transition-colors shadow-sm cursor-pointer">
-                    Quero abrir minha empresa →
-                </button>
-            </div>
-            <!-- Right column -->
-            <div>
-                <p class="text-xs uppercase tracking-widest text-zinc-400 mb-4">Sente que merece uma contabilidade rápida e ágil?</p>
-                <h3 class="text-3xl font-light tracking-tighter mb-6">A transição é com a gente. Você não precisa fazer nada.</h3>
-                <p class="text-zinc-500 font-light leading-relaxed mb-8">A gente entra em contato com o escritório anterior, pede os documentos, assume a responsabilidade. Seus documentos ficam no app, seguros. Seu calendário organizado. Quando você liga, alguém atende. Quando muda a lei, você fica sabendo antes de virar problema.</p>
-                <button onclick="openModal('conhecer')" class="inline-flex items-center gap-2 bg-white border border-zinc-200 text-zinc-900 px-6 py-3 rounded-full text-sm font-medium hover:bg-zinc-50 transition-colors shadow-sm cursor-pointer">
-                    Quero conhecer a Hórus
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Adaptable Tools (Bento 1) -->
-    <section class="py-32">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            
-            <div class="mb-20">
-                <h2 class="text-4xl md:text-5xl tracking-tighter font-light mb-6">O que você encontra na Hórus</h2>
-                <p class="text-lg text-zinc-500 font-light max-w-xl leading-relaxed tracking-tight">
-                    A verdade é que não fazemos nada de outro mundo. A gente atende o telefone. Entrega seu documento rápido. Avisa quando muda a lei. Trata cada cliente como gente, não como número. Isso deveria ser o mínimo.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="lg:col-span-2 card-flashlight rounded-3xl p-8 pb-6 md:pb-0 flex flex-col group cursor-pointer shadow-sm">
-                    <div class="relative z-10 flex flex-col h-full">
-                        <div class="flex justify-between items-start mb-8 md:mb-12">
-                            <h3 class="text-2xl tracking-tight font-light max-w-xs">App próprio com tudo na sua mão</h3>
-                            <div class="w-10 h-10 rounded-full border border-zinc-200 flex items-center justify-center bg-white opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 group-hover:text-[#b89818] group-hover:border-[#b89818]/30">
-                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-lg"></iconify-icon>
-                            </div>
-                        </div>
-                        <p class="text-sm text-zinc-500 font-light mb-4">Documentos, guias, boletos — abre, baixa, copia o código e paga. Está no banco e o gerente pediu algo? Abre o app e mostra na tela. Sem ligar para ninguém.</p>
-                        <div class="mt-auto min-h-[220px] md:min-h-0 aspect-[3/2] md:aspect-[21/9] rounded-t-2xl overflow-hidden bg-zinc-100 relative border-t border-x border-zinc-200/50 pt-6 md:pt-0">
-                            <!-- Abstract UI Representation -->
-                            <div class="absolute inset-0 bg-gradient-to-br from-[#b89818]/10 to-zinc-100/50"></div>
-                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] md:w-3/4 max-w-[320px] h-[85%] md:h-3/4 max-h-[280px] bg-white rounded-xl shadow-lg border border-zinc-200/50 p-4 md:p-6 flex flex-col gap-2 md:gap-4 transform group-hover:scale-105 transition-transform duration-700">
-                                <div class="w-1/3 h-3 md:h-4 bg-zinc-100 rounded"></div>
-                                <div class="w-full h-10 md:h-12 bg-zinc-50 border border-zinc-100 rounded-lg flex items-center px-3 md:px-4"><span class="text-xs text-zinc-400 font-medium">Guia do Mês - DAS</span></div>
-                                <div class="flex gap-2 md:gap-4">
-                                    <div class="w-1/2 h-10 md:h-12 bg-zinc-50 border border-zinc-100 rounded-lg flex items-center justify-center"><span class="text-xs text-zinc-500 font-medium">Baixar PDF</span></div>
-                                    <div class="w-1/2 h-10 md:h-12 bg-zinc-50 border border-zinc-100 rounded-lg flex items-center justify-center"><span class="text-xs text-zinc-500 font-medium">Copiar Código</span></div>
-                                </div>
-                                <div class="mt-auto w-full h-10 md:h-12 bg-zinc-900 rounded-lg flex items-center justify-center group-hover:bg-[#b89818] transition-colors">
-                                    <span class="text-xs text-white font-medium">Pagar Agora</span>
-                                </div>
-                            </div>
-                            <div class="absolute bottom-3 left-3 md:bottom-4 md:left-4">
-                                <span class="px-2.5 py-1 md:px-3 md:py-1.5 bg-white/90 backdrop-blur text-xs font-medium text-zinc-600 rounded-full shadow-sm border border-zinc-200/50">Portal Seguro</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="card-flashlight rounded-3xl p-8 pb-0 flex flex-col group cursor-pointer shadow-sm">
-                    <div class="relative z-10 flex flex-col h-full">
-                        <div class="flex justify-between items-start mb-8">
-                            <h3 class="text-2xl tracking-tight font-light">Certificado digital em 5 minutos</h3>
-                            <div class="w-10 h-10 rounded-full border border-zinc-200 flex items-center justify-center bg-white opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 group-hover:text-[#b89818] group-hover:border-[#b89818]/30">
-                                <iconify-icon icon="solar:arrow-right-up-linear" class="text-lg"></iconify-icon>
-                            </div>
-                        </div>
-                        <p class="text-sm text-zinc-500 font-light mb-4">Todo mundo demora de 7 a 15 dias. A gente emite na hora. Certificadora reconhecida no Brasil inteiro. As pessoas saem rindo de tão rápido.</p>
-                        <div class="mt-auto aspect-square rounded-t-2xl overflow-hidden bg-zinc-900 relative p-6">
-                            <div class="font-mono text-xs text-zinc-400 space-y-3 opacity-80 group-hover:opacity-100 transition-opacity">
-                                <div><span class="text-zinc-500">[10:00:01]</span> <span class="text-[#b89818]">Sistema:</span> <span class="text-zinc-300">Solicitação recebida</span></div>
-                                <div><span class="text-zinc-500">[10:01:23]</span> <span class="text-[#b89818]">Hórus:</span> <span class="text-zinc-300">Validando dados e doc...</span></div>
-                                <div><span class="text-zinc-500">[10:03:45]</span> <span class="text-[#b89818]">Receita:</span> <span class="text-zinc-300">Assinatura confirmada</span></div>
-                                <div><span class="text-zinc-500">[10:05:00]</span> <span class="text-green-400 font-medium">Status: Certificado Emitido!</span></div>
-                                <div class="pt-2"><span class="text-[#b89818]/80">&gt; Pronto para uso.</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="card-flashlight rounded-3xl p-8 flex flex-col group cursor-pointer shadow-sm min-h-[300px]">
-                    <div class="relative z-10 h-full flex flex-col">
-                        <div class="flex justify-between items-start mb-8">
-                            <h3 class="text-2xl tracking-tight font-light">Suporte humano de verdade</h3>
-                            <iconify-icon icon="solar:arrow-right-up-linear" class="text-xl opacity-0 group-hover:opacity-100 group-hover:text-[#b89818] transition-all"></iconify-icon>
-                        </div>
-                        <div class="mt-auto">
-                            <iconify-icon icon="solar:user-speak-linear" class="text-5xl text-zinc-300 group-hover:text-[#b89818] transition-colors"></iconify-icon>
-                            <p class="text-xs font-medium text-zinc-500 mt-4">Mais de 10 contadores dedicados. Você liga, alguém atende. Manda mensagem, alguém responde. Aqui você tem um nome.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="card-flashlight rounded-3xl p-8 flex flex-col group cursor-pointer shadow-sm min-h-[300px]">
-                    <div class="relative z-10 h-full flex flex-col">
-                        <div class="flex justify-between items-start mb-8">
-                            <h3 class="text-2xl tracking-tight font-light">Velocidade que faz diferença no dia a dia</h3>
-                            <iconify-icon icon="solar:arrow-right-up-linear" class="text-xl opacity-0 group-hover:opacity-100 group-hover:text-[#b89818] transition-all"></iconify-icon>
-                        </div>
-                        <p class="text-sm text-zinc-500 font-light mb-4">Demonstração financeira para o banco? Imediato no APP. Certidão? Minutos. Guia do mês? No app. Na Hórus, quando você precisa, a resposta vem em minutos.</p>
-                        <div class="mt-auto relative w-full h-32 flex items-center justify-center">
-                            <div class="absolute w-40 h-24 border border-zinc-200/80 rounded-xl -rotate-6 bg-white shadow-sm transition-transform duration-500 group-hover:-rotate-12 group-hover:-translate-x-2 group-hover:border-[#b89818]/30"></div>
-                            <div class="absolute w-40 h-24 border border-zinc-200 rounded-xl rotate-6 bg-zinc-50 shadow-md left-8 transition-transform duration-500 group-hover:rotate-12 group-hover:translate-x-2 group-hover:border-[#b89818]/50 flex flex-col justify-center px-4">
-                                <div class="w-16 h-2 bg-zinc-200 rounded mb-2"></div>
-                                <div class="w-8 h-2 bg-zinc-200 rounded"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                 <!-- Card 5 -->
-                 <div class="card-flashlight rounded-3xl p-8 flex flex-col group cursor-pointer shadow-sm min-h-[300px]">
-                    <div class="relative z-10 h-full flex flex-col">
-                        <div class="flex justify-between items-start mb-8">
-                            <h3 class="text-2xl tracking-tight font-light">Você nunca é pego de surpresa</h3>
-                            <iconify-icon icon="solar:arrow-right-up-linear" class="text-xl opacity-0 group-hover:opacity-100 group-hover:text-[#b89818] transition-all"></iconify-icon>
-                        </div>
-                        <p class="text-sm text-zinc-500 font-light mb-4">Mudou a lei? Disparo automático para todos os clientes. Calendário no app com cada prazo e cada guia. Nunca mais multa por esquecimento.</p>
-                        <div class="mt-auto relative overflow-hidden h-32 flex items-center justify-center bg-zinc-50 rounded-2xl border border-zinc-100">
-                            <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#e4e4e7_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                            <div class="relative z-10 w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm border border-zinc-200 group-hover:scale-110 group-hover:border-[#b89818]/50 transition-all duration-500">
-                                <iconify-icon icon="solar:shield-check-linear" class="text-3xl text-zinc-900 group-hover:text-[#b89818] transition-colors"></iconify-icon>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Flexible Solutions (Bento 2) -->
-    <section id="servicos" class="py-32 bg-white border-t border-zinc-100">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            
-            <div class="mb-20 max-w-2xl">
-                <h2 class="text-4xl md:text-5xl tracking-tighter font-light mb-6">
-                    Tudo que sua empresa precisa para funcionar. Num lugar só.
-                </h2>
-                <p class="text-lg text-zinc-500 font-light leading-relaxed tracking-tight">
-                    A Hórus foi criada para empresas e profissionais que precisam de agilidade, organização e suporte real.
-                </p>
-                <div class="flex flex-col gap-2 mt-4 mb-8">
-                    <div class="flex items-center gap-2 text-sm text-zinc-600 font-light"><span class="text-[#b89818] font-medium">✔</span> Profissionais que vão abrir empresa pela primeira vez</div>
-                    <div class="flex items-center gap-2 text-sm text-zinc-600 font-light"><span class="text-[#b89818] font-medium">✔</span> Prestadores de serviço que faturam como PJ</div>
-                    <div class="flex items-center gap-2 text-sm text-zinc-600 font-light"><span class="text-[#b89818] font-medium">✔</span> Empresas que precisam de contabilidade rápida e organizada</div>
-                    <div class="flex items-center gap-2 text-sm text-zinc-600 font-light"><span class="text-[#b89818] font-medium">✔</span> Empresários que valorizam agilidade e acesso fácil à contabilidade</div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                <!-- Card 1: Payments -->
-                <div class="lg:col-span-2 card-flashlight relative overflow-hidden rounded-3xl shadow-sm group min-h-[500px] flex flex-col border border-zinc-200/80 bg-zinc-50/50">
-                    <div class="p-8 pb-0 relative z-20">
-                        <div class="flex justify-between items-start">
-                            <h3 class="text-2xl tracking-tight font-light max-w-md leading-snug">
-                                Abertura de empresa e Contabilidade Mensal simplificadas
-                            </h3>
-                        </div>
-                        <p class="text-sm text-zinc-500 font-light mt-4">Do zero ao CNPJ pronto. Regime certo. Certificado digital na hora.</p>
-                    </div>
-
-                    <div class="mt-auto relative w-full h-[400px] overflow-hidden rounded-b-3xl">
-                        <!-- Abstract Gradient Background -->
-                        <div class="absolute bottom-0 right-0 w-[120%] h-[120%] bg-[radial-gradient(circle_at_bottom_right,rgba(184,152,24,0.15),transparent_50%)] pointer-events-none"></div>
-                        
-                        <div class="absolute inset-0 flex items-end justify-center gap-8 px-8 translate-y-16 transition-transform duration-700 group-hover:translate-y-8">
-                            
-                            <!-- Phone Mockup -->
-                            <div class="relative w-[220px] bg-zinc-900 rounded-[2.5rem] p-3 shadow-2xl border border-zinc-800 z-20 transform md:-rotate-6 translate-y-8 md:group-hover:-rotate-12 transition-transform duration-700">
-                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-zinc-900 rounded-b-xl z-30"></div>
-                                <div class="w-full h-full bg-white rounded-[2rem] overflow-hidden flex flex-col relative">
-                                    <div class="p-6 pt-16 flex flex-col h-full items-center">
-                                        <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center mb-6">
-                                            <iconify-icon icon="solar:check-circle-linear" class="text-2xl text-emerald-500"></iconify-icon>
-                                        </div>
-                                        <p class="text-[10px] text-zinc-400 uppercase tracking-widest mb-1 font-medium">Hórus App</p>
-                                        <h4 class="text-2xl font-medium tracking-tighter mb-8">CNPJ Ativo</h4>
-                                        <div class="mt-auto w-full space-y-3">
-                                            <div class="h-12 w-full bg-zinc-900 text-white rounded-xl flex items-center justify-center text-sm font-medium">Acessar Documentos</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Browser Mockup -->
-                            <div class="hidden md:block relative flex-1 max-w-md bg-white rounded-t-2xl shadow-2xl border border-zinc-200 overflow-hidden z-10 transform translate-x-4 group-hover:translate-x-0 transition-transform duration-700">
-                                <div class="h-10 bg-zinc-50 border-b border-zinc-100 flex items-center gap-2 px-4">
-                                    <div class="flex gap-1.5">
-                                        <div class="w-2.5 h-2.5 rounded-full bg-zinc-300"></div>
-                                        <div class="w-2.5 h-2.5 rounded-full bg-zinc-300"></div>
-                                        <div class="w-2.5 h-2.5 rounded-full bg-zinc-300"></div>
-                                    </div>
-                                    <div class="mx-auto h-6 w-48 bg-white border border-zinc-200 rounded-md text-[10px] text-zinc-400 flex items-center justify-center font-medium">app.horuscnt.com.br</div>
-                                </div>
-                                <div class="p-8 space-y-6">
-                                    <div class="flex gap-4 items-center">
-                                        <div class="w-16 h-16 bg-zinc-100 rounded-xl border border-zinc-200/50 flex items-center justify-center"><iconify-icon icon="solar:file-text-linear" class="text-2xl text-[#b89818]"></iconify-icon></div>
-                                        <div class="space-y-2">
-                                            <div class="h-4 w-32 bg-zinc-200 rounded"></div>
-                                            <div class="h-3 w-20 bg-zinc-100 rounded"></div>
-                                        </div>
-                                    </div>
-                                    <div class="space-y-4">
-                                        <div class="h-12 w-full border border-zinc-200 rounded-xl px-4 flex items-center text-sm text-zinc-500 bg-zinc-50/50">cliente@suaempresa.com.br</div>
-                                        <div class="grid grid-cols-2 gap-3">
-                                            <div class="h-12 bg-white border border-zinc-200 rounded-xl flex items-center justify-center text-zinc-900 text-sm font-medium shadow-sm hover:bg-zinc-50">Baixar</div>
-                                            <div class="h-12 bg-zinc-900 rounded-xl flex items-center justify-center text-white text-sm font-medium shadow-sm hover:bg-[#b89818] transition-colors">Impostos</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Billing -->
-                <div class="lg:col-span-1 card-flashlight relative overflow-hidden rounded-3xl shadow-sm group min-h-[500px] flex flex-col border border-zinc-200/80 bg-zinc-50/50">
-                    <div class="p-8 pb-0 relative z-20">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="text-2xl tracking-tight font-light max-w-[200px]">
-                                BPO Financeiro para você focar no negócio
-                            </h3>
-                        </div>
-                        <p class="text-sm text-zinc-500 font-light mt-4">Fluxo de caixa, contas a pagar e receber, conciliação bancária. A gente organiza. Você empreende.</p>
-                    </div>
-
-                    <div class="mt-auto p-8 relative flex items-center justify-center h-full">
-                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(244,244,245,1),transparent_70%)] pointer-events-none"></div>
-
-                        <div class="bg-white rounded-2xl p-6 border border-zinc-200 shadow-xl relative z-10 w-full max-w-[280px] transition-transform duration-500 group-hover:-translate-y-2">
-                            <div class="flex items-center gap-4 mb-6">
-                                <div class="w-12 h-12 rounded-xl bg-[#b89818]/10 flex items-center justify-center border border-[#b89818]/20">
-                                    <iconify-icon icon="solar:wallet-money-linear" class="text-2xl text-[#b89818]"></iconify-icon>
-                                </div>
-                                <div>
-                                    <div class="text-sm font-medium text-zinc-900">Fluxo de Caixa</div>
-                                    <div class="text-xs text-zinc-500 mt-0.5">Conciliação diária</div>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-2 flex justify-between items-end">
-                                <span class="text-xs text-zinc-500 font-medium">Contas Pagas</span>
-                                <span class="text-xs font-semibold text-[#b89818]">100%</span>
-                            </div>
-                            <div class="w-full h-2 bg-zinc-100 rounded-full mb-6 overflow-hidden">
-                                <div class="w-full h-full bg-[#b89818] rounded-full"></div>
-                            </div>
-
-                            <div class="bg-zinc-50 rounded-xl p-4 border border-zinc-100">
-                                <div class="text-[10px] uppercase tracking-widest text-zinc-400 font-medium mb-1">A Receber</div>
-                                <div class="text-xl font-medium tracking-tight text-zinc-900">Organizado</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Architecture Scale -->
-                <div class="lg:col-span-3 card-flashlight relative overflow-hidden rounded-3xl shadow-sm group min-h-[400px] flex flex-col md:flex-row border border-zinc-200/80 bg-zinc-950 text-white dark-section">
-                    <div class="p-8 md:p-12 flex flex-col justify-between relative z-20 md:w-5/12">
-                        <div>
-                            <h3 class="text-3xl md:text-4xl tracking-tighter font-light mb-6">
-                                Holding e Blindagem<br>Patrimonial
-                            </h3>
-                            <p class="text-sm text-zinc-400 font-light leading-relaxed max-w-sm">
-                                Proteção do que você construiu. Transferência de bens com segurança jurídica e assessoria contábil completa para empreendimentos imobiliários e estruturação de grupos empresariais.
-                            </p>
-                        </div>
-                        <div class="mt-8 flex gap-8">
-                            <div>
-                                <div class="text-3xl font-light tracking-tighter mb-1 text-[#b89818]">100<span class="text-zinc-500">%</span></div>
-                                <div class="text-xs text-zinc-500 uppercase tracking-widest">Segurança</div>
-                            </div>
-                            <div>
-                                <iconify-icon icon="solar:shield-keyhole-linear" class="text-4xl text-[#b89818]/80"></iconify-icon>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Flow Visual -->
-                    <div class="relative flex-1 bg-zinc-950 overflow-hidden min-h-[300px] md:min-h-0 flex items-center justify-center p-8">
-                        <svg class="w-full h-full max-w-lg overflow-visible" viewBox="0 0 400 300">
-                            <!-- Tracks -->
-                            <path d="M 50,50 C 50,150 200,100 200,150" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"></path>
-                            <path d="M 200,50 C 200,100 200,100 200,150" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"></path>
-                            <path d="M 350,50 C 350,150 200,100 200,150" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"></path>
-                            
-                            <path d="M 200,150 C 200,200 100,200 100,250" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"></path>
-                            <path d="M 200,150 C 200,200 300,200 300,250" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"></path>
-
-                            <!-- Animated Flows -->
-                            <path class="animate-flow-custom" stroke-dasharray="100, 300" stroke-dashoffset="0" d="M 50,50 C 50,150 200,100 200,150" fill="none" stroke="#b89818" stroke-width="2" style="animation-duration: 4s;"></path>
-                            <path class="animate-flow-custom" stroke-dasharray="100, 300" stroke-dashoffset="-150" d="M 200,50 C 200,100 200,100 200,150" fill="none" stroke="#b89818" stroke-width="2" style="animation-duration: 3s;"></path>
-                            <path class="animate-flow-custom" stroke-dasharray="100, 300" stroke-dashoffset="-50" d="M 350,50 C 350,150 200,100 200,150" fill="none" stroke="#b89818" stroke-width="2" style="animation-duration: 5s;"></path>
-
-                            <!-- Nodes -->
-                            <circle cx="50" cy="50" r="6" fill="#18181b" stroke="#3f3f46" stroke-width="2"></circle>
-                            <circle cx="200" cy="50" r="6" fill="#18181b" stroke="#3f3f46" stroke-width="2"></circle>
-                            <circle cx="350" cy="50" r="6" fill="#18181b" stroke="#3f3f46" stroke-width="2"></circle>
-                            
-                            <circle cx="100" cy="250" r="6" fill="#18181b" stroke="#3f3f46" stroke-width="2"></circle>
-                            <circle cx="300" cy="250" r="6" fill="#18181b" stroke="#3f3f46" stroke-width="2"></circle>
-
-                            <!-- Center Hub -->
-                            <g transform="translate(200,150)">
-                                <circle cx="0" cy="0" r="24" fill="#09090b" stroke="#b89818" stroke-width="1" stroke-dasharray="4 4" class="animate-[spin_10s_linear_infinite]"></circle>
-                                <circle cx="0" cy="0" r="16" fill="#18181b" stroke="#b89818" stroke-width="2"></circle>
-                                <circle cx="0" cy="0" r="4" fill="#b89818" class="animate-pulse"></circle>
-                            </g>
-                        </svg>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Lifestyle Split -->
-    <section class="py-24 border-t border-zinc-200/50 bg-white">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center min-h-[70vh]">
-        <!-- Text Side -->
-        <div class="flex flex-col justify-center">
-            <div class="mb-16">
-                <div class="w-12 h-12 rounded-2xl bg-[#b89818]/10 border border-[#b89818]/20 flex items-center justify-center mb-8">
-                    <iconify-icon icon="solar:login-2-linear" class="text-2xl text-[#b89818]"></iconify-icon>
-                </div>
-                <h2 class="text-3xl md:text-5xl tracking-tighter mb-6 font-light leading-tight">O processo simples para abrir sua empresa ou trocar de contabilidade</h2>
-                <p class="text-base md:text-lg text-zinc-500 font-light leading-relaxed">
-                    Você não precisa entender de contabilidade. A gente escolhe o tipo certo de empresa, abre tudo, e te acompanha. Se você já tem empresa, nós cuidamos da transição de forma invisível.
-                </p>
-            </div>
-            
-            <ul class="space-y-8 border-t border-zinc-100 pt-8">
-                <li class="flex items-start gap-6 group cursor-pointer">
-                    <span class="text-xs font-medium text-zinc-300 mt-1 uppercase tracking-widest group-hover:text-[#b89818] transition-colors">01</span>
-                    <div>
-                        <h4 class="font-medium tracking-tight text-lg mb-2 text-zinc-900 group-hover:text-[#b89818] transition-colors">Fala com a gente</h4>
-                        <p class="text-sm text-zinc-500 font-light">Entendemos seu perfil em 5 minutos — o que você faz, sua situação atual e o que te incomoda hoje.</p>
-                    </div>
-                </li>
-                <li class="flex items-start gap-6 group cursor-pointer">
-                    <span class="text-xs font-medium text-zinc-300 mt-1 uppercase tracking-widest group-hover:text-[#b89818] transition-colors">02</span>
-                    <div>
-                        <h4 class="font-medium tracking-tight text-lg mb-2 text-zinc-900 group-hover:text-[#b89818] transition-colors">A gente cuida de tudo</h4>
-                        <p class="text-sm text-zinc-500 font-light">CNPJ, registro, certificado digital, regime tributário. Se já tem empresa: contatamos o escritório anterior, pegamos toda a documentação, assumimos a responsabilidade.</p>
-                    </div>
-                </li>
-                <li class="flex items-start gap-6 group cursor-pointer">
-                    <span class="text-xs font-medium text-zinc-300 mt-1 uppercase tracking-widest group-hover:text-[#b89818] transition-colors">03</span>
-                    <div>
-                        <h4 class="font-medium tracking-tight text-lg mb-2 text-zinc-900 group-hover:text-[#b89818] transition-colors">Você sente a diferença</h4>
-                        <p class="text-sm text-zinc-500 font-light">App com tudo pronto, documentos seguros, suporte que responde, velocidade real. Nunca mais fica sem contabilidade ou pego de surpresa.</p>
-                    </div>
-                </li>
-            </ul>
-            <div class="flex flex-col sm:flex-row items-start gap-4 mt-8">
-                <button onclick="openModal('abrir')" class="inline-flex items-center justify-center gap-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#b89818] transition-colors shadow-sm cursor-pointer">
-                    Quero abrir minha empresa
-                </button>
-                <button onclick="openModal('conhecer')" class="inline-flex items-center justify-center gap-2 bg-white text-zinc-900 border border-zinc-200 px-6 py-3 rounded-full text-sm font-medium hover:bg-zinc-50 transition-colors shadow-sm cursor-pointer">
-                    Quero conhecer a Hórus
-                </button>
-            </div>
-        </div>
-
-        <!-- Abstract Side -->
-        <div class="relative overflow-hidden bg-zinc-50 rounded-3xl flex items-center justify-center min-h-[50vh] p-12">
-            <!-- Geometric Abstraction -->
-            <div class="relative w-full max-w-md aspect-square">
-                <div class="absolute inset-0 border border-zinc-200 rounded-full animate-[spin_40s_linear_infinite]"></div>
-                <div class="absolute inset-4 border border-[#b89818]/30 border-dashed rounded-full animate-[spin_30s_linear_infinite_reverse]"></div>
-                <div class="absolute inset-12 border border-zinc-100 rounded-full"></div>
-                
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-white shadow-2xl rounded-2xl border border-[#b89818]/20 flex items-center justify-center transform rotate-12 transition-transform duration-700 hover:rotate-0 hover:scale-105">
-                    <iconify-icon icon="solar:buildings-linear" class="text-4xl text-[#b89818]"></iconify-icon>
-                </div>
-
-                <!-- Floating Data Points -->
-                <div class="absolute top-1/4 right-1/4 w-3 h-3 bg-[#b89818] rounded-full shadow-[0_0_15px_rgba(184,152,24,0.5)]"></div>
-                <div class="absolute bottom-1/3 left-1/4 w-2 h-2 bg-zinc-400 rounded-full"></div>
-            </div>
-
-        </div>
-        </div>
-    </section>
-
-    <!-- Consultation / CTA -->
-    <section id="contato" class="py-32 bg-zinc-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            
-            <div class="max-w-md">
-                <h2 class="text-4xl md:text-5xl tracking-tighter mb-6 font-light">A contabilidade que você queria ter desde o primeiro dia está a uma conversa de distância</h2>
-                <p class="text-lg text-zinc-500 font-light leading-relaxed mb-12">
-                    Em 5 minutos de conversa, sem enrolação e sem compromisso, você pode descobrir a solução para sua empresa.
-                </p>
-
-                <div class="flex gap-6 items-start mb-12 p-6 bg-white border border-zinc-200 rounded-2xl shadow-sm hover:border-[#b89818]/30 transition-colors">
-                    <iconify-icon icon="solar:chat-round-check-linear" class="text-3xl text-[#b89818] flex-shrink-0 mt-1"></iconify-icon>
-                    <div>
-                        <p class="font-medium tracking-widest mb-4 text-[10px] uppercase text-zinc-400">Na nossa conversa, você conhece:</p>
-                        <ul class="space-y-3 text-sm text-zinc-600 font-light">
-                            <li class="flex items-center gap-3">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#b89818]/60"></span>
-                                Como funciona o atendimento e o app da Hórus
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#b89818]/60"></span>
-                                Qual plano faz mais sentido para sua empresa
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#b89818]/60"></span>
-                                Como é o processo de entrada ou abertura
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <p class="text-xs font-medium text-zinc-400 mb-4">5 minutos de conversa. Sem enrolação. Sem compromisso.</p>
-                <div class="flex flex-col sm:flex-row items-start gap-4">
-                    <button onclick="openModal('conhecer')" class="bg-zinc-900 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#b89818] transition-colors shadow-sm inline-flex items-center gap-2 cursor-pointer">
-                        <span>Quero conhecer a Hórus</span>
-                        <iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon>
-                    </button>
-                    <button onclick="openModal('abrir')" class="bg-white border border-zinc-200 text-zinc-900 px-6 py-3 rounded-full text-sm font-medium hover:bg-zinc-50 transition-colors shadow-sm inline-flex items-center gap-2 cursor-pointer">
-                        Quero abrir minha empresa
-                    </button>
-                </div>
-            </div>
-
-            <!-- Testimonial Card -->
-            <div class="relative rounded-3xl overflow-hidden card-flashlight bg-white border border-zinc-200 p-8 shadow-sm h-full min-h-[400px] flex flex-col justify-end group">
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(184,152,24,0.05),transparent_80%)]"></div>
-                <div class="relative z-10">
-                    <p class="text-[10px] font-semibold tracking-widest uppercase text-zinc-400 mb-6 group-hover:text-[#b89818] transition-colors">Eles poderiam ter escolhido qualquer contabilidade. Escolheram a Hórus.</p>
-                    <iconify-icon icon="solar:quote-left-bold" class="text-4xl text-zinc-200 mb-6 group-hover:text-[#b89818]/20 transition-colors"></iconify-icon>
-                    <p class="text-xl md:text-2xl font-light text-zinc-800 leading-snug tracking-tight mb-8">
-                        "A Hórus resolveu em minutos o que eu costumava esperar semanas para receber. O atendimento humano e a velocidade do app são impressionantes."
-                    </p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-full bg-[#b89818]/10 border border-[#b89818]/20 flex items-center justify-center">
-                            <iconify-icon icon="solar:user-linear" class="text-[#b89818]"></iconify-icon>
-                        </div>
-                        <div>
-                            <div class="text-sm font-medium text-zinc-900">Empresário Parceiro</div>
-                            <div class="text-xs text-zinc-500">Cliente Hórus</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-zinc-200 pt-24 pb-12">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-12 mb-24">
-                
-                <div class="col-span-2 lg:col-span-3 flex flex-col items-start">
-                    <a href="#" class="flex items-center gap-2 mb-6 group">
-                        <img src="public/logo.png" alt="Hórus Logo" class="h-8 w-auto transition-transform group-hover:scale-105">
-                    </a>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed max-w-xs mb-8">
-                        A contabilidade que a gente gostaria que existisse quando precisou: rápida, presente e humana.
-                    </p>
-                    <div class="flex items-center gap-4">
-                        <a href="#" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-400 hover:text-[#b89818] hover:border-[#b89818]/50 transition-colors">
-                            <iconify-icon icon="solar:phone-calling-linear" class="text-sm"></iconify-icon>
-                        </a>
-                        <a href="#" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-400 hover:text-[#b89818] hover:border-[#b89818]/50 transition-colors">
-                            <iconify-icon icon="solar:camera-linear" class="text-sm"></iconify-icon>
-                        </a>
-                        <a href="#" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-400 hover:text-[#b89818] hover:border-[#b89818]/50 transition-colors">
-                            <iconify-icon icon="solar:letter-linear" class="text-sm"></iconify-icon>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="col-span-1 lg:col-span-2 space-y-6">
-                    <h4 class="text-[10px] font-semibold tracking-widest uppercase text-zinc-900">Institucional</h4>
-                    <ul class="space-y-3 text-sm text-zinc-500 font-light">
-                        <li><a href="#inicio" class="hover:text-[#b89818] transition-colors">Início</a></li>
-                        <li><a href="#inicio" class="hover:text-[#b89818] transition-colors">Quem somos</a></li>
-                        <li><a href="#parceiros" class="hover:text-[#b89818] transition-colors">Parceiros</a></li>
-                        <li><a href="#contato" class="hover:text-[#b89818] transition-colors">Depoimentos</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-span-1 lg:col-span-2 space-y-6">
-                    <h4 class="text-[10px] font-semibold tracking-widest uppercase text-zinc-900">Serviços</h4>
-                    <ul class="space-y-3 text-sm text-zinc-500 font-light">
-                        <li><a href="#servicos" class="hover:text-[#b89818] transition-colors">Nossos serviços</a></li>
-                        <li><a href="#servicos" class="hover:text-[#b89818] transition-colors">Gestão financeira</a></li>
-                        <li><a href="#servicos" class="hover:text-[#b89818] transition-colors">Gestão contábil</a></li>
-                        <li><a href="#servicos" class="hover:text-[#b89818] transition-colors">BPO Financeiro</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-span-1 lg:col-span-2 space-y-6">
-                    <h4 class="text-[10px] font-semibold tracking-widest uppercase text-zinc-900">Acessos</h4>
-                    <ul class="space-y-3 text-sm text-zinc-500 font-light">
-                        <li><a href="https://vip.acessorias.com/horusgfc" class="hover:text-[#b89818] transition-colors">Área VIP</a></li>
-                        <li><a href="https://onvio.com.br/clientcenter/pt/auth?r=%2Fhome" class="hover:text-[#b89818] transition-colors">Portal do cliente</a></li>
-                        <li><a href="#contato" class="hover:text-[#b89818] transition-colors">Contato</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-span-2 lg:col-span-3 space-y-6">
-                    <h4 class="text-[10px] font-semibold tracking-widest uppercase text-zinc-900">Endereço</h4>
-                    <ul class="space-y-3 text-sm text-zinc-500 font-light">
-                        <li class="leading-relaxed">São Paulo</li>
-                        <li class="leading-relaxed">CNPJ: 48.573.929/0001-36</li>
-                        <li class="text-[#b89818] font-medium">Atendimento no Brasil inteiro</li>
-                        <li class="text-xs text-zinc-400 leading-relaxed pt-2">– Conselho Regional de Contabilidade: MG-017075/O-5<br>– Responsável Técnico: CRC MG-120105/O-3</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-zinc-100">
-                <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 text-xs text-zinc-400 font-light">
-                    <span>© 2026 Hórus Gestão Financeira e Contábil.</span>
-                    <a href="politica-privacidade.html" class="hover:text-[#b89818] transition-colors">Política de Privacidade</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Interactive Scripts -->
-    <script>
-        // ===== REDIRECT PARA FORMULÁRIO EXTERNO =====
-        function openModal(intent) {
-            intent = intent || 'abrir';
-            const target = new URL('/formulario', window.location.origin);
-
-            // Repassa UTMs (e parâmetros de rastreio) presentes na URL atual
-            const current = new URLSearchParams(window.location.search);
-            const passThrough = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
-            passThrough.forEach(k => {
-                if (current.has(k)) target.searchParams.set(k, current.get(k));
-            });
-
-            // Defaults de UTM caso o visitante tenha chegado sem parâmetros
-            if (!target.searchParams.has('utm_source'))   target.searchParams.set('utm_source', 'horuscnt_site');
-            if (!target.searchParams.has('utm_medium'))   target.searchParams.set('utm_medium', 'site');
-            if (!target.searchParams.has('utm_campaign')) target.searchParams.set('utm_campaign', 'landing_page');
-
-            // Intenção do botão clicado: abrir empresa ou conhecer (trocar de contabilidade)
-            target.searchParams.set('intencao', intent === 'conhecer' ? 'trocar' : 'abrir');
-
-            window.location.href = target.toString();
-        }
-
-        // Fechar menu mobile com ESC
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeMobileMenu();
-            }
-        });
-
-        // ===== MOBILE MENU =====
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const hamburgerIcon = document.getElementById('hamburger-icon');
-            const closeIcon = document.getElementById('close-icon');
-            menu.classList.toggle('hidden');
-            hamburgerIcon.classList.toggle('hidden');
-            closeIcon.classList.toggle('hidden');
-            document.body.style.overflow = menu.classList.contains('hidden') ? '' : 'hidden';
-        }
-        function closeMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const hamburgerIcon = document.getElementById('hamburger-icon');
-            const closeIcon = document.getElementById('close-icon');
-            menu.classList.add('hidden');
-            hamburgerIcon.classList.remove('hidden');
-            closeIcon.classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-        // ===== FIM MOBILE MENU =====
-
-        document.addEventListener('DOMContentLoaded', () => {
-            // Flashlight Effect
-            const cards = document.querySelectorAll('.card-flashlight');
-            
-            cards.forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    
-                    card.style.setProperty('--mouse-x', `${x}px`);
-                    card.style.setProperty('--mouse-y', `${y}px`);
-                });
-            });
-        });
-    </script>
-
-
-    <dialog id="equipe-lightbox" class="equipe-lightbox" aria-label="Foto da equipe da Hórus">
-        <button type="button" class="equipe-lightbox-close" data-equipe-close aria-label="Fechar">×</button>
-        <img alt="">
-    </dialog>
-
-    <script>
-        (function () {
-            var dialog = document.getElementById('equipe-lightbox');
-            if (!dialog) return;
-            var img = dialog.querySelector('img');
-            document.querySelectorAll('[data-equipe-src]').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    img.src = btn.getAttribute('data-equipe-src');
-                    img.alt = btn.getAttribute('data-equipe-alt') || '';
-                    dialog.showModal();
-                });
-            });
-            dialog.addEventListener('click', function (event) {
-                if (event.target === dialog || event.target.closest('[data-equipe-close]')) {
-                    dialog.close();
-                }
-            });
-            dialog.addEventListener('close', function () {
-                img.removeAttribute('src');
-            });
-        })();
-    </script>
-
-</body></html>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<style>
+#intro{position:fixed;inset:0;z-index:300;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+#intro.lift{transform:translateY(-100%)}
+#intro .lw{position:relative;transform:scale(1.08);animation:settle 2.2s cubic-bezier(.2,.8,.2,1) forwards}
+#intro img{height:clamp(70px,10vw,124px);display:block;clip-path:inset(0 100% 26% 0);animation:logo 1.9s .2s cubic-bezier(.65,0,.35,1) forwards}
+#intro i{position:absolute;left:0;right:0;bottom:-22px;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:line .9s 1.25s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes logo{0%{clip-path:inset(0 100% 26% 0);opacity:0}25%{clip-path:inset(0 78% 26% 0);opacity:1}48%{clip-path:inset(0 78% 26% 0)}80%{clip-path:inset(0 0 26% 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes line{to{transform:scaleX(1)}}@keyframes settle{to{transform:scale(1)}}
+#thread{position:fixed;top:0;bottom:0;left:max(10px,calc((100vw - 1280px)/2 + 14px));width:2px;z-index:40;pointer-events:none}
+#thread .tk{position:absolute;inset:0;background:rgba(184,152,24,.2)}
+#thread .fl{position:absolute;left:0;top:0;width:2px;height:0;background:var(--gold2)}
+#thread .tp{position:absolute;left:-4px;top:0;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);box-sizing:border-box;box-shadow:0 0 0 5px rgba(232,197,71,.25)}
+@media(max-width:700px){#thread{left:auto;right:6px}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s}
+nav.s{background:rgba(250,250,250,.86);backdrop-filter:blur(14px)}body.dk nav.s{background:rgba(9,9,11,.82)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav img{height:34px;display:block}.lg-l{display:none!important}body.dk .lg-l{display:block!important}body.dk .lg-d{display:none!important}
+nav .links{display:flex;gap:28px;font:500 15px Inter}nav .links a{color:inherit;text-decoration:none;opacity:.78;transition:opacity .2s}nav .links a:hover{opacity:1}
+@media(max-width:900px){nav .links{display:none}}
+</style>
+<div id="intro" aria-hidden="true"><div class="lw"><img src="/public/img/horus-logo-escuro.png" alt=""><i></i></div></div>
+<div id="thread" aria-hidden="true"><div class="tk"></div><div class="fl"></div><div class="tp"></div></div>
+<nav id="nav"><div class="wrap"><a href="#top" aria-label="Hórus, início"><img class="lg-l" src="/public/img/horus-logo-claro.png" alt="Hórus"><img class="lg-d" src="/public/img/horus-logo-escuro.png" alt="Hórus"></a><div class="rt"><div class="links"><a href="#como">Como funciona</a><a href="#app">App</a><a href="#quem">Para quem</a><a href="#equipe">Equipe</a><a href="#duvidas">Dúvidas</a></div><a class="ncta wa" data-topic="" data-pos="nav" href="#" target="_blank" rel="noopener">Falar com a Hórus</a></div></div></nav>
+
+<style>
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:96px 0 72px;overflow:hidden;isolation:isolate}
+.hero .glow{position:absolute;z-index:-1;width:min(900px,120vw);aspect-ratio:1;border-radius:50%;right:-12%;top:50%;transform:translateY(-50%);background:radial-gradient(circle,rgba(232,197,71,.42) 0%,rgba(243,227,163,.35) 38%,rgba(250,250,250,0) 70%);animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-50%) scale(1.08)}}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,80px);align-items:center}
+.hero .copy{will-change:transform,opacity}
+.hero h1{font-size:clamp(46px,12.2vw,80px);font-weight:700;letter-spacing:-.055em;line-height:.9}
+@media(min-width:861px){.hero h1{font-size:clamp(64px,7vw,136px)}}
+.hero h1 .l,.hero h1 .serif{display:block;white-space:nowrap}
+.hero h1 .serif{width:fit-content;letter-spacing:-.03em;font-size:1.07em;margin-top:.02em;background:linear-gradient(transparent 62%,var(--gold) 62% 90%,transparent 90%) no-repeat 0 0/0% 100%;transition:background-size .9s 1s cubic-bezier(.65,0,.35,1);padding-right:.08em}
+body.go .hero h1 .serif{background-size:100% 100%}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
+.hero h1 .w>span{display:inline-block;transform:translateY(108%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+body.go .hero h1 .w>span{transform:none}
+.sub{margin-top:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px;max-width:34rem}
+.sub .l1{font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--sub);opacity:0;transition:opacity .8s .5s}
+body.go .sub .l1{opacity:1}
+.bubble{align-self:flex-start;display:flex;align-items:center;gap:12px;background:#fff;color:#18181b;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--gold);border-radius:24px 24px 24px 8px;padding:10px 24px 10px 10px;font:500 clamp(15px,1.4vw,19px)/1.35 Inter;opacity:0;transform:translateY(10px);transition:opacity .5s .9s,transform .5s .9s;max-width:100%}
+body.go .bubble{opacity:1;transform:none}
+.bubble .av{width:32px;height:32px;flex:none;border-radius:50%;background:var(--gold);display:grid;place-items:center}.bubble .av img{width:18px}
+.bubble .typing{display:inline-flex;gap:5px}.bubble .typing i{width:7px;height:7px;border-radius:50%;background:#a1a1aa;animation:tp 1s infinite}.bubble .typing i:nth-child(2){animation-delay:.15s}.bubble .typing i:nth-child(3){animation-delay:.3s}
+.bubble .msg{display:none}.bubble.done .typing{display:none}.bubble.done .msg{display:inline}
+@keyframes tp{50%{transform:translateY(-4px);background:#52525b}}
+.hero .cta{margin-top:clamp(26px,3.4vw,40px);display:flex;align-items:center;gap:22px;flex-wrap:wrap;opacity:0;transition:opacity .6s 1.2s}body.go .hero .cta{opacity:1}
+.hero .more{font:600 16px Inter;color:var(--fg);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+/* celular vivo */
+.stagewrap{position:relative;justify-self:center;width:min(340px,78vw,calc(78svh * 9 / 19));perspective:1200px}
+.phone3{position:relative;aspect-ratio:9/19;border-radius:54px;background:#0b0b0d;padding:12px;box-shadow:0 40px 80px -30px rgba(7,7,8,.45),14px 14px 0 var(--gold);transform-style:preserve-3d;transition:transform .25s ease-out;opacity:0;translate:0 40px;transition:opacity .9s .5s,translate 1.1s .5s cubic-bezier(.2,.8,.2,1),transform .25s ease-out}
+body.go .phone3{opacity:1;translate:0 0}
+.screen{position:relative;height:100%;border-radius:44px;overflow:hidden;background:linear-gradient(170deg,#f7ecc0 0%,#efd986 45%,#e3c252 100%)}
+.screen .wm{position:absolute;left:50%;top:58%;width:78%;transform:translate(-50%,-50%);opacity:.12}
+.screen .isl{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:34%;height:28px;border-radius:20px;background:#0b0b0d}
+.screen .clock{position:absolute;left:0;right:0;top:11%;text-align:center;color:#18181b}
+.screen .clock b{display:block;font:300 clamp(48px,15vw,70px)/1 Inter;letter-spacing:-.04em}
+.screen .clock span{font:500 15px Inter}
+.notes{position:absolute;left:12px;right:12px;top:38%;display:flex;flex-direction:column;gap:10px}
+.nt{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border-radius:20px;padding:12px 14px;color:#18181b;box-shadow:0 6px 20px -10px rgba(7,7,8,.35);animation:drop .7s cubic-bezier(.2,1.2,.3,1) both}
+.nt .ic{width:34px;height:34px;flex:none;border-radius:9px;background:var(--ink);display:grid;place-items:center}.nt .ic img{width:20px;filter:invert(1) sepia(1) saturate(6) hue-rotate(5deg) brightness(1.1)}
+.nt b{display:flex;justify-content:space-between;font:600 13px Inter}.nt b small{font-weight:400;color:#52525b}
+.nt p{font:400 14px/1.35 Inter;margin-top:2px}
+.nt.out{animation:fade .5s forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-24px) scale(.96)}}@keyframes fade{to{opacity:0;transform:scale(.94)}}
+.float{position:absolute;z-index:2;background:#fff;color:#18181b;border:2px solid var(--ink);border-radius:999px;padding:10px 18px;font:600 14px Inter;box-shadow:4px 4px 0 var(--ink);white-space:nowrap;opacity:0;transition:opacity .6s 1.6s}
+body.go .float{opacity:1}
+.float.f1{left:-36%;top:44%}.float.f2{right:-26%;top:72%;background:var(--gold)}.float.f3{left:-30%;bottom:12%}
+.float i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);height:56px;width:2px;background:rgba(184,152,24,.25);overflow:hidden;transition:opacity .4s}
+.cue i{position:absolute;left:-3px;top:-10px;width:8px;height:14px;border-radius:4px;background:var(--gold2);animation:fall 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes fall{0%{top:-14px;opacity:0}20%{opacity:1}100%{top:56px;opacity:0}}
+.cue.off{opacity:0}
+@media(max-width:860px){
+ .hero{align-items:flex-start;padding:92px 0 0}
+ .hero .wrap{grid-template-columns:1fr;gap:44px}
+ .hero .cta .btn{width:100%}.hero .more{display:none}
+ .stagewrap{width:min(300px,74vw);margin-bottom:-120px}
+ .float{font-size:13px;padding:8px 14px}.float.f1{left:-8%;top:30%}.float.f2{right:-8%;top:auto;bottom:34%}.float.f3{display:none}
+ .cue{display:none}
+}
+</style>
+<main id="conteudo"><header class="hero" id="top" data-bg="p"><div class="glow" aria-hidden="true"></div><div class="wrap">
+<div class="copy" id="copy">
+<h1><span class="l"><span class="w"><span>Seus</span></span> <span class="w"><span style="transition-delay:.08s">números,</span></span></span><span class="serif"><span class="w"><span style="transition-delay:.18s">em</span></span> <span class="w"><span style="transition-delay:.26s">boas</span></span> <span class="w"><span style="transition-delay:.34s">mãos.</span></span></span></h1>
+<div class="sub"><p class="l1">Contabilidade para empresas de serviço.</p><p class="bubble" id="bubble"><span class="av"><img src="/public/img/horus-mark.png" alt=""></span><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="msg">Você fala com humanos, não com robôs.</span></p></div>
+<div class="cta"><a class="btn wa mag" data-topic="" href="#" target="_blank" rel="noopener">Falar com a Hórus</a><a class="more" href="#equipe">Conhecer a equipe</a></div>
+</div>
+<div class="stagewrap" id="stage" aria-hidden="true">
+<div class="phone3" id="phone"><div class="screen"><img class="wm" src="/public/img/horus-mark.png" alt=""><div class="isl"></div><div class="clock"><b id="clk">9:41</b><span id="dt">quarta-feira, 9 de dezembro</span></div><div class="notes" id="notes"></div></div></div>
+<div class="float f1"><i></i>Atendimento por mensagem</div>
+<div class="float f2">Certificado digital: emissão imediata</div>
+<div class="float f3">CRC MG-017075/O-5</div>
+</div>
+</div><div class="cue" id="cue" aria-hidden="true"><i></i></div></header>
+
+<style>
+#equipe{padding:clamp(88px,11vw,140px) 0}
+.team{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:auto auto;gap:22px;margin-top:44px}
+.team figure{position:relative;border-radius:28px;overflow:hidden;border:2px solid var(--ink)}
+.team figure.big{grid-row:span 2;aspect-ratio:4/5;box-shadow:12px 12px 0 var(--gold)}
+.team figure.sm{min-height:0}
+.team img{width:100%;height:112%;object-fit:cover;display:block;will-change:transform}
+.team figcaption{position:absolute;left:14px;bottom:14px;background:rgba(9,9,11,.86);color:#fff;border-radius:999px;padding:7px 15px;font:500 13px Inter}
+.team .lead{grid-column:2;align-self:end}
+@media(max-width:860px){.team{grid-template-columns:1fr}.team figure.big{grid-row:auto;aspect-ratio:4/5}.team figure.sm{aspect-ratio:4/3}}
+</style>
+<section id="equipe" data-bg="c"><div class="wrap"><h2 class="h2">A gente tem rosto. <span class="serif mk">E nome.</span></h2>
+<div class="team"><figure class="big"><img class="px" src="/public/img/equipe-fachada.webp" alt="Equipe da Hórus em frente ao escritório"><figcaption>Equipe Hórus</figcaption></figure><figure class="sm"><img class="px" src="/public/img/equipe-escritorio.webp" alt="Equipe trabalhando no escritório da Hórus"><figcaption>No escritório</figcaption></figure><figure class="sm"><img class="px" src="/public/img/equipe-rotina.webp" alt="Reunião da equipe da Hórus" style="object-position:center 30%"><figcaption>Rotina da equipe</figcaption></figure></div></div></section>
+
+<style>
+.strip{padding:22px 0;border-block:2px solid var(--ink);overflow:hidden}
+.mq{display:flex;gap:56px;white-space:nowrap;animation:mq 40s linear infinite;width:max-content;font:500 clamp(17px,1.6vw,22px) Inter}
+.mq span{display:flex;gap:56px}.mq b{font-weight:400;color:var(--gold2)}@keyframes mq{to{transform:translateX(-50%)}}
+#kin{height:220vh;position:relative}
+#kin .st{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+#kin p{font-size:clamp(34px,5.8vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1.06;max-width:18ch}
+#kin p span{opacity:.16;transition:opacity .35s}#kin p span.on{opacity:1}
+</style>
+<div class="strip" aria-label="Quem a Hórus atende"><div class="mq"><span>Médicos <b>/</b> Advogados <b>/</b> Arquitetos <b>/</b> Engenheiros <b>/</b> Desenvolvedores <b>/</b> Empresas de serviço do Brasil inteiro <b>/</b></span><span aria-hidden="true">Médicos <b>/</b> Advogados <b>/</b> Arquitetos <b>/</b> Engenheiros <b>/</b> Desenvolvedores <b>/</b> Empresas de serviço do Brasil inteiro <b>/</b></span></div></div>
+<section id="kin" data-bg="p" aria-label="O jeito Hórus"><div class="st"><div class="wrap"><p id="kinp">Linguagem simples. Nada de termo difícil, nada de surpresa no fim do mês. Contabilidade que funciona e não atrapalha.</p></div></div></section>
+
+<style>
+#como{position:relative;height:420vh}
+#como .st{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-top:60px}
+#como .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center;width:100%}
+.steps{list-style:none;padding:0;margin-top:clamp(20px,3vh,36px);display:grid;gap:clamp(8px,1.6vh,16px);counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline;font-size:clamp(17px,1.6vw,21px);font-weight:600;opacity:.32;transition:opacity .4s}
+.steps li::before{counter-increment:s;content:counter(s);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.9em;color:var(--gold2);line-height:.8}
+.steps li.on{opacity:1}
+.steps small{display:block;font-weight:400;font-size:.82em;color:var(--sub);margin-top:4px;max-height:0;overflow:hidden;transition:max-height .4s}
+.steps li.on small{max-height:4em}
+.stage{position:relative;aspect-ratio:4/5;max-height:68vh;width:100%;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--gold);border-radius:30px;background:#fff;overflow:hidden}
+.vis{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(18px,3vw,34px);opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.vis.on{opacity:1;transform:none}
+.bub{padding:13px 17px;border-radius:20px;font-size:16px;line-height:1.35;max-width:86%}
+.bub.me{align-self:flex-end;background:#d9fdd3;color:#111;border-bottom-right-radius:6px}.bub.th{align-self:flex-start;background:#fff;border:1.5px solid #d4d4d8;color:#111;border-bottom-left-radius:6px}
+.pcard{background:#fff;color:#111;border:2px solid var(--ink);border-radius:22px;padding:24px;width:100%;max-width:340px}
+.pcard .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #e4e4e7;font-size:15px}.pcard .row b{font-weight:600}
+.done{display:flex;gap:12px;align-items:center;padding:10px 0;font-size:17px;color:#111}.done i{width:24px;height:24px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+@media(max-width:860px){#como .grid{grid-template-columns:1fr;gap:18px}.stage{aspect-ratio:auto;height:38vh;max-height:none}}
+</style>
+<section id="como" data-bg="c"><div class="st"><div class="wrap grid">
+<div><h2 class="h2">Do primeiro oi <span class="serif mk">à rotina do mês.</span></h2>
+<ol class="steps"><li data-i="0"><div>Você manda mensagem<small>Conte o que precisa, do seu jeito.</small></div></li><li data-i="1"><div>Analisamos seu perfil<small>Uma pessoa entende o seu caso e mostra o caminho.</small></div></li><li data-i="2"><div>A gente cuida de tudo<small>CNPJ, notas, guias e certificado.</small></div></li><li data-i="3"><div>Você acompanha no app<small>Quando quiser, sem precisar pedir.</small></div></li></ol></div>
+<div class="stage" aria-hidden="true">
+<div class="vis" data-i="0"><div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px"><div class="bub me">Preciso abrir meu CNPJ.</div><div class="bub th">Claro. Me conta o que você faz?</div></div></div>
+<div class="vis" data-i="1"><div class="pcard"><div style="font:500 13px Inter;color:#666">Seu perfil (exemplo)</div><div style="font-size:22px;font-weight:700;margin:6px 0 10px">Prestação de serviço</div><div class="row"><span>Atividade</span><b>Consultoria</b></div><div class="row"><span>Clientes</span><b>Empresas</b></div><div class="row"><span>Enquadramento</span><b>em análise</b></div></div></div>
+<div class="vis" data-i="2"><div class="pcard"><div class="done"><i>✓</i>CNPJ</div><div class="done"><i>✓</i>Nota fiscal</div><div class="done"><i>✓</i>Guias do mês</div><div class="done"><i>✓</i>Certificado digital</div></div></div>
+<div class="vis" data-i="3"><div class="pcard" style="max-width:290px;border-radius:34px"><div style="font-weight:700;margin-bottom:8px">Hórus · guias</div><div class="row"><span>Guia do mês</span><b style="color:var(--gold2)">Copiar código</b></div><div class="row"><span>Documentos</span><b style="color:var(--gold2)">Baixar PDF</b></div><div class="row"><span>Prazos</span><b style="color:var(--gold2)">Calendário</b></div></div></div>
+</div></div></div></section>
+
+<style>
+section.pad{padding:clamp(88px,12vw,150px) 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--sub);margin:22px 0 28px;max-width:34rem}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.chip{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:11px 18px;font:600 15px Inter;cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chatbox{background:#fff;color:#111;border:2px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.chat-h{background:var(--green);color:#fff;padding:16px 20px;display:flex;gap:12px;align-items:center}.chat-h .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}.chat-h .av img{width:26px}
+.chat-b{padding:20px;background:#f4f4f5;min-height:260px;display:flex;flex-direction:column;gap:12px}
+.chat-b .bub{animation:pp .35s both}@keyframes pp{from{opacity:0;transform:translateY(8px)}}
+.tyb{align-self:flex-start;background:#fff;border-radius:20px;padding:12px 16px;display:flex;gap:5px}.tyb i{width:7px;height:7px;border-radius:50%;background:#a1a1aa;animation:tp 1s infinite}.tyb i:nth-child(2){animation-delay:.15s}.tyb i:nth-child(3){animation-delay:.3s}
+.phone{width:min(300px,82vw);margin:0 auto;background:#fff;color:var(--ink);border:3px solid var(--gold);border-radius:44px;padding:22px 18px;box-shadow:10px 10px 0 var(--gold)}
+.ac{border:1.5px solid var(--ink);border-radius:16px;padding:14px;margin-bottom:12px;font-size:14px}.ac b{display:block;font-size:16px;margin-bottom:8px}
+.ab{display:flex;gap:8px}.ab button{flex:1;font:600 13px Inter;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:10px 6px;cursor:pointer}.ab button:hover{background:var(--cream)}.ab button.pay{background:var(--ink);color:#fff}
+.code{font:500 12px ui-monospace,monospace;background:#f4f4f5;border-radius:8px;padding:8px;margin-bottom:8px;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,160px);background:var(--ink);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:12px 24px;font:600 15px Inter;transition:transform .35s;z-index:99}.toast.on{transform:translate(-50%,0)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 22px}
+.panel{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;background:#fff;color:#18181b;border:2px solid var(--ink);border-radius:30px;box-shadow:8px 8px 0 var(--ink);padding:clamp(22px,3.4vw,40px);align-items:center}
+.panel h3{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.03em;line-height:1.06;margin-bottom:12px}.panel p{font-size:17px;line-height:1.55;color:#3f3f46;margin-bottom:22px}
+.panel ul{list-style:none;padding:0;display:grid;gap:12px}.panel li{display:flex;gap:12px;font-size:17px;font-weight:500}.panel li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px;background:var(--gold);border:1.5px solid var(--ink)}
+.ph{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:44px}
+.ph figure{border-radius:26px;overflow:hidden;position:relative;height:clamp(280px,40vw,540px);border:2px solid var(--ink)}
+.ph img{width:100%;height:112%;object-fit:cover;display:block;will-change:transform}.ph figcaption{position:absolute;left:14px;bottom:14px;background:rgba(9,9,11,.86);color:#fff;border-radius:999px;padding:7px 15px;font:500 13px Inter}
+.faq{margin-top:38px;display:grid;gap:12px;max-width:860px}
+.faq details{background:#fff;color:#18181b;border:2px solid var(--ink);border-radius:20px;padding:4px 22px}.faq details[open]{box-shadow:5px 5px 0 var(--gold2)}
+.faq summary{cursor:pointer;list-style:none;font:600 18px Inter;padding:18px 0;display:flex;justify-content:space-between;gap:16px}.faq summary::after{content:"+";font-size:26px;line-height:1;transition:transform .25s}.faq details[open] summary::after{transform:rotate(45deg)}.faq summary::-webkit-details-marker{display:none}
+.faq p{padding:0 0 18px;font-size:17px;line-height:1.55;color:#3f3f46}
+@media(max-width:860px){.two,.panel,.ph{grid-template-columns:1fr}.ph figure{height:72vw}}
+</style>
+<section id="conversa" class="pad" data-bg="p"><div class="wrap two"><div><h2 class="h2">O que você precisa <span class="serif mk">agora?</span></h2><div class="pick" id="pick"></div><a class="btn wa" id="convcta" data-topic="abrir empresa" href="#" target="_blank" rel="noopener">Enviar essa mensagem</a></div>
+<div class="chatbox" aria-label="Exemplo de conversa"><div class="chat-h"><div class="av"><img src="/public/img/horus-mark.png" alt=""></div><div><b>Hórus</b><div style="font-size:13px;color:#d1fae5">atendimento por mensagem</div></div></div><div class="chat-b" id="chat"></div></div></div></section>
+
+<section id="app" class="pad" data-bg="g"><div class="wrap two"><div><h2 class="h2">Abre, copia <span class="serif" style="color:var(--gold)">e paga.</span></h2><p class="lead">Documentos, guias e boletos no seu bolso. Clique nos botões do celular para ver como funciona. Tela ilustrativa.</p><a class="btn wa" data-topic="app da Hórus" href="#" target="_blank" rel="noopener">Perguntar sobre o app</a></div>
+<div><div class="phone"><div style="font:600 14px Inter;margin-bottom:14px">Hórus · guias do mês</div><div class="ac"><b>Guia do mês</b><div class="code">00190.00009 01234.567890 (exemplo)</div><div class="ab"><button data-t="Código copiado">Copiar código</button><button class="pay" data-t="Pagamento aberto no seu banco">Pagar agora</button></div></div><div class="ac"><b>Documentos</b><div class="ab"><button data-t="PDF baixado">Baixar PDF</button></div></div><div class="ac"><b>Calendário</b><div style="color:#52525b">Cada prazo e cada guia, com aviso.</div></div></div></div></div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<section id="quem" class="pad" data-bg="c"><div class="wrap"><h2 class="h2">Feita para quem <span class="serif mk">presta serviço.</span></h2><div class="tabs" id="tabs" role="tablist" aria-label="Segmentos atendidos"></div><div class="panel" id="panel"></div></div></section>
+
+
+
+<section id="numeros" data-bg="c" hidden><div class="wrap pad"><div id="nums"></div></div></section>
+
+<section id="duvidas" class="pad" data-bg="c"><div class="wrap"><h2 class="h2">Perguntas <span class="serif mk">frequentes.</span></h2><div class="faq">
+<details><summary>Como a Hórus atende?</summary><p>Por mensagem, no WhatsApp. Quem responde é uma pessoa da equipe.</p></details>
+<details><summary>Atendem o Brasil inteiro?</summary><p>Sim. O atendimento é digital, para empresas de todo o país.</p></details>
+<details><summary>Quero trocar de contabilidade. Como começa?</summary><p>Com uma mensagem contando a sua situação. A gente explica o caminho, passo a passo.</p></details>
+<details><summary>Como funciona o certificado digital?</summary><p>É a sua assinatura na internet. Na Hórus, a emissão é imediata.</p></details>
+<details><summary>Quanto custa?</summary><p>Depende do seu caso. Conte o que você precisa e enviamos a proposta.</p></details>
+<details><summary>A Hórus é uma contabilidade registrada?</summary><p>Sim. CRC MG-017075/O-5, com responsável técnico CRC MG-120105/O-3.</p></details>
+</div></div></section>
+
+<style>
+.fin{padding:clamp(110px,16vw,190px) 0;text-align:center;position:relative;overflow:hidden}
+.fin h2{font-size:clamp(44px,8.4vw,128px);font-weight:700;letter-spacing:-.05em;line-height:.94}
+.fin h2 .serif{display:block;color:var(--gold);letter-spacing:-.025em}
+.fin p{font-size:clamp(17px,1.5vw,20px);color:var(--sub);margin:26px auto 36px;max-width:30rem;line-height:1.5}
+.fin svg{position:absolute;left:50%;top:50%;width:min(980px,150vw);transform:translate(-50%,-46%);opacity:.14;pointer-events:none}
+.fin .wrap{position:relative}
+footer{background:#000;color:#a1a1aa;padding:48px 0 calc(48px + env(safe-area-inset-bottom));font-size:14px;line-height:1.8}footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start}footer img{height:36px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr;gap:20px}}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 22px 8px 8px;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transform:translateY(160%);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.fab.on{transform:none}.fab:hover{box-shadow:7px 7px 0 var(--ink)}
+.fab .ic{position:relative;width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.fab .ic::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ink);opacity:0;animation:halo 2.6s ease-out infinite}
+@keyframes halo{0%{opacity:.6;transform:scale(.9)}100%{opacity:0;transform:scale(1.45)}}
+.fab .tx{position:relative;height:22px;overflow:hidden;font:600 16px/22px Inter;min-width:10.5em}
+.fab .tx span{position:absolute;left:0;top:0;white-space:nowrap;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .6s}
+.fab .tx span+span{transform:translateY(100%);opacity:0}
+.fab.alt .tx span:first-child{transform:translateY(-100%);opacity:0}.fab.alt .tx span+span{transform:none;opacity:1}
+#cur{position:fixed;width:16px;height:16px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:150;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .3s;opacity:0}#cur.big{width:44px;height:44px}
+@media(hover:none){#cur{display:none}}
+</style>
+<section class="fin" id="fim" data-bg="g"><div class="wrap"><h2>Mandou mensagem? <span class="serif">A gente responde.</span></h2><p>Escreva do seu jeito. O resto, a gente organiza com você.</p><a class="btn wa mag" data-topic="" href="#" target="_blank" rel="noopener">Começar a conversa</a></div></section>
+</main>
+<footer id="rodape"><div class="wrap"><img src="/public/img/horus-logo-claro.png" alt="Hórus"><div>Hórus Gestão Financeira e Contábil<br>CNPJ 48.573.929/0001-36, São Paulo<br>Atendimento no Brasil inteiro pelo WhatsApp +55 (35) 99760-8870<br>Conselho Regional de Contabilidade: MG-017075/O-5<br>Responsável técnico: CRC MG-120105/O-3<div class="lk"><a href="/politica-privacidade">Política de Privacidade</a> · <button type="button" class="lk2" id="ckopen">Preferências de cookies</button></div></div></div></footer>
+<a class="fab wa" id="fab" data-topic="" href="#" target="_blank" rel="noopener" aria-label="Fale com a Hórus no WhatsApp"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#e8c547" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><span class="tx" aria-hidden="true"><span>Fale com a Hórus</span><span>Fale com um humano</span></span></a>
+<div id="cur" aria-hidden="true"></div>
+<div id="ck" role="dialog" aria-live="polite" aria-label="Cookies e privacidade"><p>Usamos medição sem cookies para entender o uso do site. Com a sua permissão, usamos também o Pixel da Meta para medir nossos anúncios. Detalhes na <a href="/politica-privacidade">Política de Privacidade</a>.</p><div class="r"><button type="button" class="ok" id="ckyes">Aceitar</button><button type="button" id="ckno">Recusar</button></div></div>
+
+<script>
+(function(){
+var CFG=window.HORUS_TRACK||{},NUM=CFG.whatsapp||"5535997608870",RM=matchMedia("(prefers-reduced-motion: reduce)").matches,B=document.body;
+/* ---------- atribuição: UTM / fbclid (primeiro toque e último toque, 30 dias) ---------- */
+var AT={};(function(){try{var q=new URLSearchParams(location.search),keys=["utm_source","utm_medium","utm_campaign","utm_content","utm_term"],cur={},has=false;keys.forEach(function(k){var v=(q.get(k)||"").slice(0,80);if(v){cur[k]=v;has=true}});
+var raw=localStorage.getItem("horus_attr"),st=raw?JSON.parse(raw):null;if(st&&Date.now()-st.t>2592e6)st=null;
+if(has){st=st||{first:cur};st.last=cur;st.t=Date.now();localStorage.setItem("horus_attr",JSON.stringify(st))}
+AT=(st&&st.last)||{}}catch(e){}})();
+var code=AT.utm_campaign||AT.utm_source||"direto";
+function wa(t){return "https://wa.me/"+NUM+"?text="+encodeURIComponent("Olá, vim pelo site (código: "+code+")"+(t?". Assunto: "+t+".":""))}
+function links(){document.querySelectorAll("a.wa").forEach(function(a){a.href=wa(a.dataset.topic)})}links();
+/* ---------- consentimento (LGPD) e Meta Pixel ---------- */
+var T={px:false,
+ consent:function(){try{return localStorage.getItem("horus_consent")}catch(e){return null}},
+ loadPixel:function(){if(T.px||!CFG.pixelId)return;T.px=true;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",CFG.pixelId);fbq("track","PageView")},
+ u:function(n,d){try{if(window.umami&&umami.track)umami.track(n,d)}catch(e){}},
+ f:function(){try{if(T.px&&window.fbq)fbq.apply(null,arguments)}catch(e){}},
+ view:function(n){T.u("view_"+n.split(":")[0].toLowerCase(),{item:n});T.f("track","ViewContent",{content_name:n,content_category:"site"})},
+ wa:function(pos,topic){var d={posicao:pos||"",assunto:topic||"",campanha:AT.utm_campaign||"",origem:AT.utm_source||"",conteudo:AT.utm_content||""};T.u("whatsapp_click",d);var id="wa_"+Date.now();T.f("track","Contact",{content_name:topic||"geral",content_category:pos||""},{eventID:id});T.f("track","Lead",{content_name:topic||"geral"},{eventID:"l"+id})}};
+var ckEl=document.getElementById("ck");
+function setC(v){try{localStorage.setItem("horus_consent",v)}catch(e){}ckEl.classList.remove("on");if(v==="yes")T.loadPixel()}
+document.getElementById("ckyes").onclick=function(){setC("yes")};document.getElementById("ckno").onclick=function(){setC("no")};
+document.getElementById("ckopen").onclick=function(){ckEl.classList.add("on");document.getElementById("ckno").focus()};
+if(T.consent()==="yes")T.loadPixel();else if(!T.consent()&&CFG.pixelId)setTimeout(function(){ckEl.classList.add("on")},2600);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.wa");if(!a)return;T.wa(a.dataset.pos||(a.id==="fab"?"botao-flutuante":a.id==="convcta"?"conversa":a.closest("section,header,footer")?(a.closest("section,header,footer").id||"secao"):(a.closest("nav")?"nav":"pagina")),a.dataset.topic)},true);
+/* eventos de leitura: seções e rolagem */
+(function(){if(!("IntersectionObserver" in window))return;var seen={},io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!seen[en.target.id]){seen[en.target.id]=1;T.u("secao_"+en.target.id);if(en.target.id==="duvidas"||en.target.id==="como")T.f("track","ViewContent",{content_name:en.target.id,content_category:"secao"})}})},{threshold:.35});["como","app","quem","equipe","duvidas","fim"].forEach(function(i){var el=document.getElementById(i);el&&io.observe(el)})})();
+document.querySelectorAll(".faq details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)T.u("faq_aberta",{pergunta:d.querySelector("summary").textContent})})});
+// abertura: pirâmide, logo e cortina; uma vez por sessão
+var intro=document.getElementById("intro"),seen=false;try{seen=sessionStorage.getItem("horus_intro")==="1"}catch(e){}
+function go(){if(B.classList.contains("go"))return;intro.classList.add("lift");B.classList.add("go");B.style.overflow="";setTimeout(function(){intro.remove()},1100);setTimeout(function(){document.getElementById("bubble").classList.add("done")},RM?0:2100);try{sessionStorage.setItem("horus_intro","1")}catch(e){}}
+if(RM||seen){intro.style.display="none";B.classList.add("go");document.getElementById("bubble").classList.add("done");intro.remove()}
+else{B.style.overflow="hidden";var t=setTimeout(go,2300);["click","keydown","wheel","touchstart"].forEach(function(ev){intro.addEventListener(ev,function(){clearTimeout(t);go()},{passive:true})});addEventListener("keydown",function(){clearTimeout(t);go()},{once:true})}
+// conversa
+var INT={abrir:["Abrir empresa","abrir empresa","Quero abrir minha empresa.","Que bom! O que a empresa vai fazer?"],trocar:["Trocar de contabilidade","trocar de contabilidade","Quero trocar de contabilidade.","A gente explica o caminho. O que está te incomodando hoje?"],medico:["Sou médico","médicos","Sou médico e quero organizar meu CNPJ.","Você atende em plantão, clínica ou hospital?"],dev:["Sou dev","devs","Sou dev PJ e tenho dúvidas.","Seus clientes pagam do Brasil ou de fora?"],outro:["Outra dúvida","","Tenho uma dúvida.","Pode mandar."]};
+var chat=document.getElementById("chat"),tm=[],pk=document.getElementById("pick"),cc=document.getElementById("convcta");
+function bub(c,t){var d=document.createElement("div");d.className="bub "+c;d.textContent=t;chat.appendChild(d)}
+function play(k){tm.forEach(clearTimeout);tm=[];chat.innerHTML="";var I=INT[k];bub("th","Oi! Aqui é a Hórus. Em que posso ajudar?");tm.push(setTimeout(function(){bub("me",I[2]);var y=document.createElement("div");y.className="tyb";y.innerHTML="<i></i><i></i><i></i>";chat.appendChild(y);tm.push(setTimeout(function(){y.remove();bub("th",I[3])},RM?0:1200))},RM?0:700))}
+Object.keys(INT).forEach(function(k,i){var b=document.createElement("button");b.className="chip";b.textContent=INT[k][0];b.setAttribute("aria-pressed",i===0);b.onclick=function(){pk.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");cc.dataset.topic=INT[k][1];links();play(k);T.view("Assunto: "+INT[k][0])};pk.appendChild(b)});play("abrir");
+var SEG={med:["Médicos","Contabilidade para médicos PJ, em linguagem simples.","Antes do CNPJ, três perguntas ajudam: onde você atende, como vai receber e quem emite a nota.",["Plantão, clínica ou consultório","Nota fiscal sem dúvida","Enquadramento analisado"],"médicos"],adv:["Advogados","Para quem presta serviço com a própria marca.","Uma contabilidade que explica o imposto antes de você precisar perguntar.",["Nota fiscal explicada","Rotina do mês no app","Atendimento por mensagem"],"advogados"],arq:["Arquitetos","Menos burocracia entre o projeto e a nota.","Abertura, enquadramento e rotina do mês cuidados por quem entende de empresa de serviço.",["Abertura de CNPJ","Enquadramento explicado","Guias no app"],"arquitetos"],eng:["Engenheiros","No ritmo dos seus projetos.","Do primeiro contrato à rotina de guias e notas.",["Contratos e notas","Calendário de prazos","Certificado digital"],"engenheiros"],dev:["Desenvolvedores","Cliente de fora? Três perguntas para começar.","Como o dinheiro entra no Brasil, qual nota emitir e como fica o imposto.",["Cliente do exterior","Nota fiscal e imposto","Abertura de CNPJ"],"devs"]};
+var tabs=document.getElementById("tabs"),panel=document.getElementById("panel");panel.setAttribute("role","tabpanel");panel.setAttribute("aria-live","polite");
+function seg(k){var s=SEG[k];tabs.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-selected",c.dataset.k===k);c.tabIndex=c.dataset.k===k?0:-1});panel.innerHTML='<div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><a class="btn wa" data-pos="segmento" data-topic="'+s[4]+'" target="_blank" rel="noopener" href="'+wa(s[4])+'">Falar sobre '+s[0].toLowerCase()+'</a></div><ul>'+s[3].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"}
+Object.keys(SEG).forEach(function(k){var b=document.createElement("button");b.className="chip";b.dataset.k=k;b.setAttribute("role","tab");b.textContent=SEG[k][0];b.onclick=function(){seg(k);T.view("Segmento: "+SEG[k][0])};b.onkeydown=function(e){var ks=Object.keys(SEG),i=ks.indexOf(k),n=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:null;if(n===null)return;e.preventDefault();n=(n+ks.length)%ks.length;seg(ks[n]);tabs.children[n].focus();T.view("Segmento: "+SEG[ks[n]][0])};tabs.appendChild(b)});seg("med");
+var ts=document.getElementById("toast"),tt;document.querySelectorAll(".ab button").forEach(function(b){b.onclick=function(){ts.textContent=b.dataset.t;ts.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){ts.classList.remove("on")},1800)}});
+// números: só com dado oficial aprovado (hoje: nenhum)
+var DATA=[];if(DATA.length){document.getElementById("numeros").hidden=false}
+
+// celular vivo: notificações da Hórus chegando em loop
+var NOTES=[["Hórus","agora","Sua guia do mês já está no app. É só copiar o código."],["Hórus","agora","Nota fiscal emitida para o seu cliente."],["Hórus","agora","Oi! Vi sua mensagem. Já te explico o seu caso."],["Hórus","agora","Certificado digital emitido."],["Hórus","agora","Mudou uma regra que afeta você. A gente te conta o que muda."],["Hórus","agora","Documentos do mês organizados no app."]];
+var notes=document.getElementById("notes"),ni=0,MAXN=innerWidth<861?3:4;
+function note(){var n=NOTES[ni++%NOTES.length],d=document.createElement("div");d.className="nt";d.innerHTML='<div class="ic"><img src="'+document.querySelector(".bubble .av img").src+'" alt=""></div><div style="flex:1"><b>'+n[0]+'<small>'+n[1]+'</small></b><p>'+n[2]+'</p></div>';notes.prepend(d);var all=notes.querySelectorAll(".nt");if(all.length>MAXN){var l=all[all.length-1];l.classList.add("out");setTimeout(function(){l.remove()},500)}}
+try{var now=new Date();document.getElementById("clk").textContent=now.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});document.getElementById("dt").textContent=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}catch(e){}
+if(RM){for(var k=0;k<3;k++)note()}else{var startN=function(){note();setInterval(function(){if(!document.hidden)note()},2600)};setTimeout(startN,B.classList.contains("go")?600:2900)}
+// inclinação do celular com o mouse
+var phone=document.getElementById("phone"),stage=document.getElementById("stage"),copy=document.getElementById("copy"),tilt={x:0,y:0},hp=0;
+function applyPhone(){phone.style.transform="rotateY("+tilt.x+"deg) rotateX("+(tilt.y+hp*10)+"deg) translateY("+(-hp*60)+"px) scale("+(1-hp*.06)+")"}
+if(!RM&&matchMedia("(hover:hover)").matches){addEventListener("mousemove",function(e){tilt.x=(e.clientX/innerWidth-.5)*14;tilt.y=-(e.clientY/innerHeight-.5)*10;applyPhone()})}
+
+// botão flutuante vivo
+var fab=document.getElementById("fab");setInterval(function(){if(!RM)fab.classList.toggle("alt")},3200);
+// rolagem
+var secs=[].slice.call(document.querySelectorAll("[data-bg]")),BG={g:"#09090b",c:"#f3e3a3",p:"#fafafa"};
+var kp=document.getElementById("kinp");kp.innerHTML=kp.textContent.split(" ").map(function(w){return"<span>"+w+"</span>"}).join(" ");var ks=kp.querySelectorAll("span"),kin=document.getElementById("kin");
+var como=document.getElementById("como"),li=como.querySelectorAll(".steps li"),vis=como.querySelectorAll(".vis");
+var nav=document.getElementById("nav"),hero=document.getElementById("top"),fim=document.getElementById("fim"),rod=document.getElementById("rodape"),px=document.querySelectorAll(".px"),cue=document.getElementById("cue");
+var fl=document.querySelector("#thread .fl"),tip=document.querySelector("#thread .tp");
+function prog(el){var r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+function sc(){var h=document.documentElement,y=h.scrollTop||B.scrollTop,p=y/Math.max(1,h.scrollHeight-h.clientHeight),H=innerHeight*p;
+ fl.style.height=H+"px";tip.style.transform="translateY("+Math.max(0,H-5)+"px)";nav.classList.toggle("s",y>30);cue.classList.toggle("off",y>30);
+ var mid=innerHeight*.5,cur="p";secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<mid&&r.bottom>mid)cur=s.dataset.bg});B.style.backgroundColor=BG[cur];B.classList.toggle("dk",cur==="g");
+ var n=Math.round(prog(kin)*ks.length*1.15);ks.forEach(function(s,i){s.classList.toggle("on",i<n)});
+ var st=Math.min(3,Math.floor(prog(como)*4));li.forEach(function(e){e.classList.toggle("on",+e.dataset.i===st)});vis.forEach(function(e){e.classList.toggle("on",+e.dataset.i===st)});
+ var hr=hero.getBoundingClientRect(),fr=fim.getBoundingClientRect();hp=Math.min(1,Math.max(0,-hr.top/hr.height));if(!RM){applyPhone();copy.style.transform="translateY("+(-hp*70)+"px)";copy.style.opacity=1-hp*.9}fab.classList.toggle("on",hr.bottom<innerHeight*.35&&fr.top>innerHeight*.75);
+ if(!RM)px.forEach(function(im,i){if(i===0&&!B.classList.contains("go"))return;var b=im.parentNode.getBoundingClientRect(),c=(b.top+b.height/2-innerHeight/2)/innerHeight;c=Math.max(-1,Math.min(1,c));im.style.transform="translateY("+(-5+c*-3)+"%)"})}
+addEventListener("scroll",sc,{passive:true});addEventListener("resize",sc);setTimeout(sc,1800);sc();
+if(!RM&&matchMedia("(hover:hover)").matches){var cu=document.getElementById("cur");addEventListener("mousemove",function(e){cu.style.opacity=1;cu.style.left=e.clientX+"px";cu.style.top=e.clientY+"px"});document.addEventListener("mouseover",function(e){cu.classList.toggle("big",!!e.target.closest("a,button,summary"))});
+ document.querySelectorAll(".mag").forEach(function(b){b.addEventListener("mousemove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.12)+"px,"+((e.clientY-r.top-r.height/2)*.18)+"px)"});b.addEventListener("mouseleave",function(){b.style.transform=""})})}
+})();
+</script>
+</body>
+</html>
