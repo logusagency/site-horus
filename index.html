@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hórus · Contabilidade para empresas de serviço, com gente de verdade</title>
-<meta name="description" content="Contabilidade digital para empresas de serviço. Você fala com humanos, não com robôs. Abertura de CNPJ, troca de contador e certificado digital, com validação de identidade. Atendimento por mensagem no Brasil inteiro.">
+<title>Hórus · Revisão de imposto e contabilidade para quem presta serviço</title>
+<meta name="description" content="Sua empresa pode estar pagando mais imposto do que precisa? A Hórus revisa o seu caso, explica em português claro e atende por mensagem, com gente de verdade. Abrir CNPJ, trocar de contador, certificado digital.">
 <link rel="canonical" href="https://horuscnt.com.br/">
 <meta name="theme-color" content="#fafafa">
 <link rel="icon" href="/public/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/public/img/favicon-32.png"><link rel="apple-touch-icon" href="/public/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
@@ -74,7 +74,7 @@ nav .rt{display:flex;align-items:center;gap:28px}
 #ck.on{display:block}#ck p{margin:0 0 12px}#ck a{color:inherit;font-weight:600}
 #ck .r{display:flex;gap:10px;flex-wrap:wrap}#ck button{font:600 14px Inter;border:2px solid var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;background:#fff;color:var(--ink)}#ck button.ok{background:var(--gold)}
 body.dk #ck{background:#fff}
-@media(max-width:600px){#ck{padding:14px 16px;font-size:13px;border-radius:18px}#ck p{margin-bottom:10px}#ck button{padding:9px 18px}}
+@media(max-width:600px){#ck{padding:12px 14px;font-size:12.5px;line-height:1.4;border-radius:16px;display:none;align-items:center;gap:12px;box-shadow:4px 4px 0 var(--gold)}#ck.on{display:flex}#ck p{margin:0;flex:1}#ck .r{flex:none;flex-direction:column;gap:6px}#ck button{padding:8px 14px;font-size:13px;min-height:36px}}
 footer a{color:#e4e4e7}footer .lk{margin-top:6px}footer button.lk2{background:none;border:0;color:#e4e4e7;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 
 .micro{margin-top:14px;font:400 13px/1.4 Inter;color:var(--sub);max-width:30rem;opacity:0;transition:opacity .6s 1.4s}body.go .micro{opacity:1}
@@ -97,7 +97,7 @@ footer a{color:#e4e4e7}footer .lk{margin-top:6px}footer button.lk2{background:no
 @media(max-width:900px){.mb{display:inline-grid}nav .ncta{display:none}}
 @media(min-width:901px){#mnav{display:none!important}}
 @media(max-width:860px){
- .hero h1{font-size:clamp(36px,11.4vw,64px)}
+ .hero .copy h1{font-size:clamp(30px,10.2vw,64px)}
  .hero{min-height:0;padding:88px 0 40px}
  .hero .wrap{gap:28px}
  .stagewrap{margin-bottom:-40px}
@@ -107,7 +107,65 @@ footer a{color:#e4e4e7}footer .lk{margin-top:6px}footer button.lk2{background:no
  .btn{padding:16px 24px;font-size:17px}
 }
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{min-width:0}.fab{padding:8px;gap:0}.fab .tx{display:none}.fab .ic{width:52px;height:52px}}
-@media(max-width:360px){.hero h1{font-size:34px}.tg li{padding:18px 16px 18px 54px}.tg li::before{left:14px}.paths a{font-size:13px;padding:10px 13px}.h2{font-size:34px}}
+@media(max-width:360px){.tg li{padding:18px 16px 18px 54px}.tg li::before{left:14px}.paths a{font-size:13px;padding:10px 13px}.h2{font-size:34px}}
+
+/* ===== revisão: ficha do caso ===== */
+#revisao{padding:clamp(72px,10vw,130px) 0;position:relative;overflow:hidden}
+.qz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:36px}
+.qcard{background:var(--paper);color:#18181b;border:2px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--gold);padding:clamp(20px,3vw,32px);min-height:380px;display:flex;flex-direction:column}
+.qbar{display:flex;gap:6px;margin-bottom:18px}.qbar i{flex:1;height:6px;border-radius:6px;background:#e4e4e7;overflow:hidden;position:relative}.qbar i::after{content:"";position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.qbar i.on::after{transform:none}
+.qstep{font:500 14px Inter;color:#52525b;margin-bottom:6px}
+.qq{font:700 clamp(22px,2.6vw,30px)/1.15 Inter;letter-spacing:-.025em;margin-bottom:18px}
+.qo{display:grid;gap:10px}
+.qo button{font:600 16px/1.25 Inter;text-align:left;min-height:52px;padding:12px 18px;border:2px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qo button:hover{background:var(--cream);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.qo button.sel{background:var(--gold);box-shadow:none;transform:none}
+.qo button::after{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);flex:none;transition:background .15s}.qo button.sel::after{background:var(--ink)}
+.qback{margin-top:auto;padding-top:16px;align-self:flex-start;background:none;border:0;font:600 14px Inter;color:#52525b;text-decoration:underline;cursor:pointer;min-height:44px}
+.qdone h3{font:700 clamp(24px,3vw,34px)/1.1 Inter;letter-spacing:-.03em;margin-bottom:12px}
+.qdone ul{list-style:none;padding:0;display:grid;gap:10px;margin:14px 0 20px}.qdone li{display:flex;gap:12px;font:500 16px/1.4 Inter}.qdone li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;margin-top:1px}
+.qdone .fine{font:400 13px/1.45 Inter;color:#52525b;margin-top:12px}
+.qdone .redo{background:none;border:0;font:600 14px Inter;color:#52525b;text-decoration:underline;cursor:pointer;min-height:44px;margin-top:6px}
+.ficha{position:relative;background:var(--cream);color:#18181b;border:2px solid var(--ink);border-radius:6px 6px 22px 22px;padding:22px 22px 26px;transform:rotate(1.2deg);box-shadow:6px 6px 0 rgba(232,197,71,.55)}
+.ficha::before{content:"";position:absolute;left:-2px;right:-2px;top:-10px;height:10px;background:radial-gradient(circle at 8px 10px,transparent 6px,var(--cream) 6.5px) 0 0/16px 10px repeat-x;border-top:0}
+.ficha h3{font:700 20px Inter;letter-spacing:-.02em}.ficha .sub2{font:400 13px Inter;color:#3f3f46;margin:2px 0 14px}
+.ficha dl{margin:0;display:grid;gap:0}.ficha .r{display:grid;grid-template-columns:7.2em 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1.5px dashed rgba(7,7,8,.35);font:500 15px/1.3 Inter}
+.ficha dt{color:#3f3f46;font-weight:400}.ficha dd{margin:0;font-weight:600;min-height:1.3em}
+.ficha dd.fill{animation:fillin .5s cubic-bezier(.2,.8,.2,1) both}.ficha dd.empty{color:rgba(7,7,8,.35);font-weight:400}
+@keyframes fillin{from{opacity:0;transform:translateY(8px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.stamp{position:absolute;right:14px;bottom:-18px;border:3px solid var(--green);color:var(--green);border-radius:12px;padding:8px 14px;font:700 15px Inter;transform:rotate(-8deg) scale(1.6);opacity:0;background:rgba(243,227,163,.9);pointer-events:none}
+.ficha.ok .stamp{animation:stamp .45s cubic-bezier(.2,.9,.3,1.2) forwards}@keyframes stamp{to{opacity:1;transform:rotate(-8deg) scale(1)}}
+@media(max-width:860px){.qz{grid-template-columns:1fr}.ficha{transform:none}.qcard{min-height:0}}
+/* ===== o que a equipe olha ===== */
+#olha{padding:clamp(72px,10vw,130px) 0}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:34px calc(-1*var(--pad)) 0;padding:6px var(--pad) 22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.oc{flex:0 0 min(272px,76vw);scroll-snap-align:start;background:#fff;color:#18181b;border:2px solid var(--ink);border-radius:24px;padding:22px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.oc:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--gold2)}
+.oc svg{width:40px;height:40px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:var(--gold);border:2px solid var(--ink);border-radius:14px;padding:7px}
+.oc h3{font:700 19px/1.2 Inter;letter-spacing:-.02em}.oc p{font:400 15px/1.45 Inter;color:#3f3f46}
+.rail-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.rail-h .hint{font:500 14px Inter;color:var(--sub)}
+@media(min-width:1000px){.rail{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:34px 0 0;padding:6px 0 22px}.oc{flex:none}.rail-h .hint{display:none}}
+/* ===== antes e depois ===== */
+#antes{padding:clamp(72px,10vw,130px) 0}
+.bt{display:inline-flex;margin-top:28px;padding:5px;background:#fff;border:2px solid var(--ink);border-radius:999px;gap:4px}
+.bt button{font:600 15px Inter;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s}.bt button[aria-pressed=true]{background:var(--ink);color:var(--gold)}
+.ba{position:relative;margin-top:18px;border:2px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);min-height:360px;transition:background .5s}
+.bp{position:absolute;inset:0;padding:clamp(20px,3.4vw,40px);display:flex;flex-direction:column;gap:10px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.bp h3{font:700 clamp(20px,2.4vw,28px)/1.15 Inter;letter-spacing:-.025em;margin-bottom:6px}
+.bp .row{display:flex;gap:12px;align-items:center;font:500 clamp(15px,1.6vw,18px)/1.35 Inter;padding:12px 14px;border-radius:14px;opacity:0;transform:translateX(-14px)}
+.ba[data-s=b] .bp.b,.ba[data-s=a] .bp.a{opacity:1;visibility:visible}
+.ba[data-s=b] .bp.b .row,.ba[data-s=a] .bp.a .row{animation:rowin .5s cubic-bezier(.2,.8,.2,1) forwards}
+.bp .row:nth-child(2){animation-delay:.05s!important}.bp .row:nth-child(3){animation-delay:.15s!important}.bp .row:nth-child(4){animation-delay:.25s!important}.bp .row:nth-child(5){animation-delay:.35s!important}
+@keyframes rowin{to{opacity:1;transform:none}}
+.ba[data-s=b]{background:#e7e5e4}.ba[data-s=a]{background:var(--gold)}
+.bp.b{color:#44403c}.bp.b .row{background:rgba(255,255,255,.55);border:1.5px dashed #a8a29e}.bp.b .row i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#a8a29e;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.bp.a{color:var(--ink)}.bp.a .row{background:#fff;border:2px solid var(--ink)}.bp.a .row i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+@media (prefers-reduced-motion:reduce){.bp .row{opacity:1;transform:none;animation:none!important}}
+.bnote{font:400 13px Inter;color:var(--sub);margin-top:12px}
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.cnt div{border-top:2px solid var(--ink);padding-top:12px}.cnt b{display:block;font:700 clamp(38px,6vw,68px)/1 Inter;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.cnt span{font:500 14px/1.35 Inter;color:var(--sub);display:block;margin-top:6px}
+@media(max-width:700px){.cnt{grid-template-columns:1fr;gap:18px}.cnt div{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:14px}.cnt span{margin-top:0}}
+@media(max-width:700px){.ba{min-height:420px}}
 </style>
 </head>
 <body>
@@ -129,12 +187,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s}
 nav.s{background:rgba(250,250,250,.86);backdrop-filter:blur(14px)}body.dk nav.s{background:rgba(9,9,11,.82)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 nav img{height:34px;display:block}.lg-l{display:none!important}body.dk .lg-l{display:block!important}body.dk .lg-d{display:none!important}
-nav .links{display:flex;gap:28px;font:500 15px Inter}nav .links a{color:inherit;text-decoration:none;opacity:.78;transition:opacity .2s}nav .links a:hover{opacity:1}
+nav .links{display:flex;gap:26px;font:500 15px Inter;white-space:nowrap}nav .links a{color:inherit;text-decoration:none;opacity:.78;transition:opacity .2s}nav .links a:hover{opacity:1}
 @media(max-width:900px){nav .links{display:none}}
 </style>
 <div id="intro" aria-hidden="true"><div class="lw"><img src="/public/img/horus-logo-escuro.png" alt=""><i></i></div></div>
 <div id="thread" aria-hidden="true"><div class="tk"></div><div class="fl"></div><div class="tp"></div></div>
-<nav id="nav"><div class="wrap"><a href="#top" aria-label="Hórus, início"><img class="lg-l" src="/public/img/horus-logo-claro.png" alt="Hórus"><img class="lg-d" src="/public/img/horus-logo-escuro.png" alt="Hórus"></a><div class="rt"><div class="links"><a href="#dor">Por que Hórus</a><a href="#troca">Trocar de contador</a><a href="#como">Como funciona</a><a href="#app">App</a><a href="#quem">Para quem</a><a href="#equipe">Equipe</a><a href="#duvidas">Dúvidas</a></div><a class="ncta wa" data-topic="" data-pos="nav" href="#" target="_blank" rel="noopener">Mandar mensagem</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><span></span></button></div></div></nav><div id="mnav" role="navigation" aria-label="Menu"><a href="#dor">Por que Hórus</a><a href="#troca">Trocar de contador</a><a href="#como">Como funciona</a><a href="#quem">Para quem</a><a href="#duvidas">Dúvidas</a><a class="btn wa" data-topic="" data-pos="menu" href="#" target="_blank" rel="noopener">Mandar mensagem</a></div>
+<nav id="nav"><div class="wrap"><a href="#top" aria-label="Hórus, início"><img class="lg-l" src="/public/img/horus-logo-claro.png" alt="Hórus"><img class="lg-d" src="/public/img/horus-logo-escuro.png" alt="Hórus"></a><div class="rt"><div class="links"><a href="#revisao">Revisar meu caso</a><a href="#troca">Trocar de contador</a><a href="#como">Como funciona</a><a href="#quem">Para quem</a><a href="#equipe">Equipe</a><a href="#duvidas">Dúvidas</a></div><a class="ncta wa" data-topic="" data-pos="nav" href="#" target="_blank" rel="noopener">Mandar mensagem</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><span></span></button></div></div></nav><div id="mnav" role="navigation" aria-label="Menu"><a href="#revisao">Revisar meu caso</a><a href="#dor">Por que Hórus</a><a href="#troca">Trocar de contador</a><a href="#como">Como funciona</a><a href="#quem">Para quem</a><a href="#duvidas">Dúvidas</a><a class="btn wa" data-topic="" data-pos="menu" href="#" target="_blank" rel="noopener">Mandar mensagem</a></div>
 
 <style>
 .hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:96px 0 72px;overflow:hidden;isolation:isolate}
@@ -143,7 +201,7 @@ nav .links{display:flex;gap:28px;font:500 15px Inter}nav .links a{color:inherit;
 .hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,80px);align-items:center}
 .hero .copy{will-change:transform,opacity}
 .hero h1{font-size:clamp(46px,12.2vw,80px);font-weight:700;letter-spacing:-.055em;line-height:.9}
-@media(min-width:861px){.hero h1{font-size:clamp(64px,7vw,136px)}}
+@media(min-width:861px){.hero h1{font-size:clamp(60px,6.2vw,120px)}}
 .hero h1 .l,.hero h1 .serif{display:block;white-space:nowrap}
 .hero h1 .serif{width:fit-content;letter-spacing:-.03em;font-size:1.07em;margin-top:.02em;background:linear-gradient(transparent 62%,var(--gold) 62% 90%,transparent 90%) no-repeat 0 0/0% 100%;transition:background-size .9s 1s cubic-bezier(.65,0,.35,1);padding-right:.08em}
 body.go .hero h1 .serif{background-size:100% 100%}
@@ -161,6 +219,7 @@ body.go .bubble{opacity:1;transform:none}
 @keyframes tp{50%{transform:translateY(-4px);background:#52525b}}
 .hero .cta{margin-top:clamp(26px,3.4vw,40px);display:flex;align-items:center;gap:22px;flex-wrap:wrap;opacity:0;transition:opacity .6s 1.2s}body.go .hero .cta{opacity:1}
 .trust{list-style:none;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;font:500 13px/1.3 Inter;color:var(--sub);opacity:0;transition:opacity .6s 1.5s}body.go .trust{opacity:1}.trust li{display:flex;align-items:center;gap:8px}.trust li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.paths a.qlink{background:var(--gold)}
 .hero .more{font:600 16px Inter;color:var(--fg);text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
 /* celular vivo */
 .stagewrap{position:relative;justify-self:center;width:min(340px,78vw,calc(78svh * 9 / 19));perspective:1200px}
@@ -199,9 +258,9 @@ body.go .float{opacity:1}
 </style>
 <main id="conteudo"><header class="hero" id="top" data-bg="p"><div class="glow" aria-hidden="true"></div><div class="wrap">
 <div class="copy" id="copy">
-<h1><span class="l"><span class="w"><span>Seus</span></span> <span class="w"><span style="transition-delay:.08s">números,</span></span></span><span class="serif"><span class="w"><span style="transition-delay:.18s">em</span></span> <span class="w"><span style="transition-delay:.26s">boas</span></span> <span class="w"><span style="transition-delay:.34s">mãos.</span></span></span></h1>
-<div class="sub"><p class="l1">Para quem presta serviço: abra seu CNPJ, troque de contador ou revise o seu enquadramento. Uma pessoa da equipe responde a sua mensagem.</p><p class="bubble" id="bubble"><span class="av"><img src="/public/img/horus-mark.png" alt=""></span><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="msg">Você fala com humanos, não com robôs.</span></p></div>
-<div class="cta"><a class="btn wa mag" data-topic="" data-pos="hero" href="#" target="_blank" rel="noopener">Mandar mensagem agora</a><a class="more" href="#dor">Ver como funciona</a></div><p class="micro">Clique e o WhatsApp abre com a mensagem pronta. Nada é enviado até você apertar enviar.</p><div class="paths" aria-label="Escolha por onde começar"><a class="wa" data-topic="abrir CNPJ" data-pos="hero-atalho" href="#" target="_blank" rel="noopener">Abrir CNPJ</a><a class="wa" data-topic="trocar de contador" data-pos="hero-atalho" href="#" target="_blank" rel="noopener">Trocar de contador</a><a class="wa" data-topic="revisar meu enquadramento" data-pos="hero-atalho" href="#" target="_blank" rel="noopener">Revisar meu enquadramento</a></div><ul class="trust" aria-label="Por que confiar"><li>Registro no CRC: MG-017075/O-5</li><li>Brasil inteiro, 100% digital</li><li>Certificado digital, com validação de identidade</li></ul><ol class="next" aria-label="O que acontece depois do clique"><li><b>1</b>Abre o WhatsApp com a sua mensagem pronta</li><li><b>2</b>Uma pessoa da equipe lê o seu caso</li><li><b>3</b>Ela responde com o próximo passo</li></ol>
+<h1><span class="l"><span class="w"><span>Imposto</span></span> <span class="w"><span style="transition-delay:.08s">demais?</span></span></span><span class="serif"><span class="w"><span style="transition-delay:.18s">Vamos</span></span> <span class="w"><span style="transition-delay:.26s">revisar.</span></span></span></h1>
+<div class="sub"><p class="l1">Sua empresa pode estar pagando mais imposto do que precisa. A equipe da Hórus revisa o seu caso e mostra o que encontrou, em português claro.</p><p class="bubble" id="bubble"><span class="av"><img src="/public/img/horus-mark.png" alt=""></span><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="msg">Você fala com humanos, não com robôs.</span></p></div>
+<div class="cta"><a class="btn wa mag" data-topic="revisar meu caso" data-pos="hero" href="#" target="_blank" rel="noopener">Quero revisar meu caso</a><a class="more" href="#revisao">Montar minha ficha</a></div><p class="micro">Revisão de caso, sem garantia de economia. Clique e o WhatsApp abre com a mensagem pronta; nada é enviado até você apertar enviar.</p><div class="paths" aria-label="Escolha por onde começar"><a class="qlink" href="#revisao">Responder 4 perguntas</a><a class="wa" data-topic="abrir CNPJ" data-pos="hero-atalho" href="#" target="_blank" rel="noopener">Abrir CNPJ</a><a class="wa" data-topic="trocar de contador" data-pos="hero-atalho" href="#" target="_blank" rel="noopener">Trocar de contador</a><a class="wa" data-topic="revisar meu enquadramento" data-pos="hero-atalho" href="#" target="_blank" rel="noopener">Revisar meu enquadramento</a></div><ul class="trust" aria-label="Por que confiar"><li>Registro no CRC: MG-017075/O-5</li><li>Brasil inteiro, 100% digital</li><li>Certificado digital, com validação de identidade</li></ul><ol class="next" aria-label="O que acontece depois do clique"><li><b>1</b>Abre o WhatsApp com a sua mensagem pronta</li><li><b>2</b>Uma pessoa da equipe lê o seu caso</li><li><b>3</b>Ela responde com o próximo passo</li></ol>
 </div>
 <div class="stagewrap" id="stage" aria-hidden="true">
 <div class="phone3" id="phone"><div class="screen"><img class="wm" src="/public/img/horus-mark.png" alt=""><div class="isl"></div><div class="clock"><b id="clk">9:41</b><span id="dt">quarta-feira, 9 de dezembro</span></div><div class="notes" id="notes"></div></div></div>
@@ -238,6 +297,34 @@ body.go .float{opacity:1}
 <section id="kin" data-bg="p" aria-label="O jeito Hórus"><div class="st"><div class="wrap"><p id="kinp">Contador que some. Imposto que ninguém explica. Surpresa na guia todo mês. Aqui é diferente: linguagem simples, gente que responde e nada de susto no fim do mês.</p></div></div></section>
 
 
+
+<section id="revisao" data-bg="g"><div class="wrap"><h2 class="h2">Monte a ficha do <span class="serif" style="color:var(--gold)">seu caso.</span></h2>
+<p class="lead" style="color:#c9c9cf;margin-bottom:0">Quatro perguntas rápidas. No fim, o WhatsApp abre com a ficha pronta e uma pessoa da equipe começa a revisão por ali.</p>
+<div class="qz"><div class="qcard" id="qcard" aria-live="polite"></div>
+<aside class="ficha" id="ficha" aria-label="Ficha do seu caso"><h3>Ficha do caso</h3><p class="sub2">Preenche conforme você responde.</p><dl id="fdl"></dl><span class="stamp">Caso montado</span></aside></div></div></section>
+
+<section id="olha" data-bg="p"><div class="wrap"><div class="rail-h"><h2 class="h2">O que a equipe <span class="serif mk">olha no seu caso.</span></h2><span class="hint">Deslize para ver →</span></div>
+<p class="lead" style="margin-bottom:0">Uma revisão de caso confere onde o seu imposto nasce. Não é garantia de economia: é entender, ponto a ponto, o que faz sentido para a sua empresa.</p>
+<div class="rail" id="rail" tabindex="0" aria-label="Pontos da revisão">
+<article class="oc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Regime tributário</h3><p>Simples, lucro presumido ou outro: qual combina com a sua atividade.</p></article>
+<article class="oc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg><h3>Enquadramento</h3><p>Se a sua atividade está na categoria certa e no anexo certo.</p></article>
+<article class="oc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3>Pró-labore e retiradas</h3><p>Como você tira dinheiro da empresa e o que isso muda no imposto.</p></article>
+<article class="oc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg><h3>Notas e retenções</h3><p>Como as suas notas são emitidas e o que os clientes retêm.</p></article>
+<article class="oc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Guias e prazos</h3><p>Cada guia no prazo certo, sem susto no fim do mês.</p></article>
+<article class="oc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4v5c0 5-4 8-9 9-5-1-9-4-9-9V7z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg><h3>Documentos em ordem</h3><p>O que está regular, o que falta e o que precisa de atenção.</p></article>
+</div>
+<div class="dcta" style="margin-top:8px"><a class="btn wa" data-topic="revisar meu caso" data-pos="olha" href="#" target="_blank" rel="noopener">Quero revisar meu caso</a><p>Conte a sua situação. A equipe diz por onde começar.</p></div></div></section>
+
+<section id="antes" data-bg="c"><div class="wrap"><h2 class="h2">Do "será?" <span class="serif mk">ao "entendi".</span></h2>
+<p class="lead" style="margin-bottom:0">Compare como é ter alguém explicando o seu imposto.</p>
+<div class="bt" role="group" aria-label="Escolha a comparação"><button type="button" id="bt-b" aria-pressed="true">Sem revisão</button><button type="button" id="bt-a" aria-pressed="false">Com revisão</button></div>
+<div class="ba" id="ba" data-s="b" aria-live="polite">
+<div class="bp b"><h3>Sem revisão</h3><div class="row"><i>?</i>Você paga a guia, mas não sabe por quê</div><div class="row"><i>?</i>Ninguém conferiu seu enquadramento</div><div class="row"><i>?</i>Dúvida? Mensagem sem resposta</div><div class="row"><i>?</i>Todo mês, uma surpresa</div></div>
+<div class="bp a"><h3>Com a revisão da Hórus</h3><div class="row"><i>✓</i>Você entende o que paga e por quê</div><div class="row"><i>✓</i>Enquadramento conferido pela equipe</div><div class="row"><i>✓</i>Uma pessoa responde sua mensagem</div><div class="row"><i>✓</i>Guias e prazos à vista no app</div></div></div>
+<p class="bnote">Exemplo ilustrativo, sem valores. Cada caso é diferente e a revisão não garante economia.</p>
+<div class="cnt"><div><b data-n="27">0</b><span>unidades da federação atendidas, 100% digital</span></div><div><b data-n="5">0</b><span>áreas de atuação com atendimento próprio: médicos, advogados, arquitetos, engenheiros e devs</span></div><div><b data-n="4">0</b><span>perguntas para a sua ficha chegar à equipe</span></div></div>
+</div></section>
+
 <style>
 #dor{padding:clamp(88px,11vw,140px) 0}
 .dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
@@ -245,7 +332,7 @@ body.go .float{opacity:1}
 .dc .q{font:700 clamp(19px,2vw,24px)/1.2 Inter;letter-spacing:-.02em}
 .dc .a{font-size:16px;line-height:1.5;color:#3f3f46}
 .dc .a b{color:#18181b}
-.dc .x{display:inline-flex;align-items:center;gap:8px;font:600 12px Inter;letter-spacing:.04em;text-transform:uppercase;color:#9a1b1b}
+.dc .x{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter;color:#9a1b1b}
 .dc .x i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#9a1b1b;color:#fff;display:grid;place-items:center;font-size:12px}
 .dc .ok{margin-top:auto;padding-top:12px;border-top:1px dashed #d4d4d8;font:600 15px/1.4 Inter;color:var(--green);display:flex;gap:10px}
 .dc .ok::before{content:"✓";flex:none;width:22px;height:22px;border-radius:7px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px}
@@ -256,10 +343,10 @@ body.go .float{opacity:1}
 </style>
 <section id="dor" data-bg="p"><div class="wrap"><h2 class="h2">Você se reconhece <span class="serif mk">em alguma?</span></h2>
 <div class="dg">
-<article class="dc rv"><span class="x"><i>!</i>Contador que some</span><p class="q">Você manda dúvida e só a resposta demora.</p><p class="a">Contabilidade não deveria ser um silêncio que você interpreta. Na Hórus, <b>quem lê sua mensagem é uma pessoa da equipe</b>, no WhatsApp.</p><p class="ok">Você fala com humanos, não com robôs.</p></article>
-<article class="dc rv"><span class="x"><i>!</i>Imposto sem explicação</span><p class="q">Você paga, mas não sabe se é o valor certo.</p><p class="a">Imposto errado custa caro, para mais ou para menos. A gente <b>analisa o seu enquadramento e explica em português</b> o que você paga e por quê.</p><p class="ok">Imposto certo, explicado antes de você perguntar.</p></article>
-<article class="dc rv"><span class="x"><i>!</i>CNPJ travado</span><p class="q">Abrir empresa parece um labirinto de siglas.</p><p class="a">Você conta o que faz e a gente <b>cuida do caminho todo</b>: CNPJ, enquadramento, nota fiscal e certificado digital (a emissão pede a validação da sua identidade).</p><p class="ok">Você começa pela conversa, o resto a gente organiza.</p></article>
-<article class="dc rv"><span class="x"><i>!</i>Susto no fim do mês</span><p class="q">Guia, prazo e documento aparecem de surpresa.</p><p class="a">No app você vê <b>guias, documentos e prazos</b> em um só lugar: copia o código, paga e pronto. Sem pedir, sem esperar.</p><p class="ok">Cada mês previsível, do jeito que deveria ser.</p></article>
+<article class="dc rv"><span class="x"><i>!</i>Contador que some</span><p class="q">Você manda dúvida e só a resposta demora.</p><p class="a">Na Hórus, <b>quem lê a sua mensagem é uma pessoa da equipe</b>, no WhatsApp.</p><p class="ok">Você fala com humanos, não com robôs.</p></article>
+<article class="dc rv"><span class="x"><i>!</i>Imposto sem explicação</span><p class="q">Você paga, mas não sabe se é o valor certo.</p><p class="a">A gente <b>analisa o seu enquadramento e explica em português</b> o que você paga e por quê.</p><p class="ok">Imposto certo, explicado antes de você perguntar.</p></article>
+<article class="dc rv"><span class="x"><i>!</i>CNPJ travado</span><p class="q">Abrir empresa parece um labirinto de siglas.</p><p class="a">Você conta o que faz e a gente <b>cuida do caminho</b>: CNPJ, enquadramento, nota fiscal e certificado digital.</p><p class="ok">Você começa pela conversa, o resto a gente organiza.</p></article>
+<article class="dc rv"><span class="x"><i>!</i>Susto no fim do mês</span><p class="q">Guia, prazo e documento aparecem de surpresa.</p><p class="a">No app você vê <b>guias, documentos e prazos</b> num só lugar. Copia o código e paga.</p><p class="ok">Cada mês previsível, do jeito que deveria ser.</p></article>
 </div>
 <div class="dcta"><a class="btn wa" data-topic="" data-pos="dor" href="#" target="_blank" rel="noopener">Contar meu caso para a Hórus</a><p>Escreva do seu jeito. Uma pessoa lê, entende e mostra o caminho.</p></div></div></section>
 
@@ -372,7 +459,7 @@ footer{background:#000;color:#a1a1aa;padding:48px 0 calc(48px + env(safe-area-in
 <footer id="rodape"><div class="wrap"><img src="/public/img/horus-logo-claro.png" alt="Hórus"><div>Hórus Gestão Financeira e Contábil<br>CNPJ 48.573.929/0001-36, São Paulo<br>Atendimento no Brasil inteiro pelo WhatsApp +55 (35) 99760-8870<br>Conselho Regional de Contabilidade: MG-017075/O-5<br>Responsável técnico: CRC MG-120105/O-3<div class="lk"><a href="/politica-privacidade">Política de Privacidade</a> · <button type="button" class="lk2" id="ckopen">Preferências de cookies</button></div></div></div></footer>
 <a class="fab wa" id="fab" data-topic="" href="#" target="_blank" rel="noopener" aria-label="Fale com a Hórus no WhatsApp"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#e8c547" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><span class="tx" aria-hidden="true"><span>Fale com a Hórus</span><span>Fale com um humano</span></span></a>
 <div id="cur" aria-hidden="true"></div>
-<div id="ck" role="dialog" aria-live="polite" aria-label="Cookies e privacidade"><p>Usamos medição sem cookies para entender o uso do site. Com a sua permissão, usamos também o Pixel da Meta para medir nossos anúncios. Detalhes na <a href="/politica-privacidade">Política de Privacidade</a>.</p><div class="r"><button type="button" class="ok" id="ckyes">Aceitar</button><button type="button" id="ckno">Recusar</button></div></div>
+<div id="ck" role="dialog" aria-live="polite" aria-label="Cookies e privacidade"><p>Medimos o uso do site sem cookies. Com a sua permissão, usamos também o Pixel da Meta para medir anúncios. <a href="/politica-privacidade">Privacidade</a></p><div class="r"><button type="button" class="ok" id="ckyes">Aceitar</button><button type="button" id="ckno">Recusar</button></div></div>
 
 <script>
 (function(){
@@ -398,9 +485,9 @@ function setC(v){try{localStorage.setItem("horus_consent",v)}catch(e){}ckEl.clas
 document.getElementById("ckyes").onclick=function(){setC("yes")};document.getElementById("ckno").onclick=function(){setC("no")};
 document.getElementById("ckopen").onclick=function(){ckEl.classList.add("on");document.getElementById("ckno").focus()};
 if(T.consent()==="yes")T.loadPixel();else if(!T.consent()&&CFG.pixelId)setTimeout(function(){ckEl.classList.add("on")},2600);
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.wa");if(!a)return;T.wa(a.dataset.pos||(a.id==="fab"?"botao-flutuante":a.id==="convcta"?"conversa":a.closest("section,header,footer")?(a.closest("section,header,footer").id||"secao"):(a.closest("nav")?"nav":"pagina")),a.dataset.topic)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.wa");if(!a)return;T.wa(a.dataset.pos||(a.id==="fab"?"botao-flutuante":a.id==="convcta"?"conversa":a.closest("section,header,footer")?(a.closest("section,header,footer").id||"secao"):(a.closest("nav")?"nav":"pagina")),a.dataset.pos==="quiz"?"revisar caso (ficha)":a.dataset.topic)},true);
 /* eventos de leitura: seções e rolagem */
-(function(){if(!("IntersectionObserver" in window))return;var seen={},io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!seen[en.target.id]){seen[en.target.id]=1;T.u("secao_"+en.target.id);if(en.target.id==="duvidas"||en.target.id==="como")T.f("track","ViewContent",{content_name:en.target.id,content_category:"secao"})}})},{threshold:.35});["como","app","quem","equipe","duvidas","fim"].forEach(function(i){var el=document.getElementById(i);el&&io.observe(el)})})();
+(function(){if(!("IntersectionObserver" in window))return;var seen={},io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!seen[en.target.id]){seen[en.target.id]=1;T.u("secao_"+en.target.id);if(en.target.id==="duvidas"||en.target.id==="como")T.f("track","ViewContent",{content_name:en.target.id,content_category:"secao"})}})},{threshold:.35});["revisao","olha","antes","dor","troca","como","app","quem","equipe","duvidas","fim"].forEach(function(i){var el=document.getElementById(i);el&&io.observe(el)})})();
 document.querySelectorAll(".faq details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)T.u("faq_aberta",{pergunta:d.querySelector("summary").textContent})})});
 // abertura: pirâmide, logo e cortina; uma vez por sessão
 var intro=document.getElementById("intro"),seen=false;try{seen=sessionStorage.getItem("horus_intro")==="1"}catch(e){}
@@ -432,6 +519,31 @@ var phone=document.getElementById("phone"),stage=document.getElementById("stage"
 function applyPhone(){phone.style.transform="rotateY("+tilt.x+"deg) rotateX("+(tilt.y+hp*10)+"deg) translateY("+(-hp*60)+"px) scale("+(1-hp*.06)+")"}
 if(!RM&&matchMedia("(hover:hover)").matches){addEventListener("mousemove",function(e){tilt.x=(e.clientX/innerWidth-.5)*14;tilt.y=-(e.clientY/innerHeight-.5)*10;applyPhone()})}
 
+// ficha do caso (quiz)
+(function(){
+var Q=[{k:"Atuação",t:"Você atua como…",o:["Médico(a)","Advogado(a)","Arquiteto(a) ou engenheiro(a)","Desenvolvedor(a) ou TI","Outro serviço"]},
+{k:"Situação",t:"Qual é a sua situação?",o:["Quero abrir meu CNPJ","Tenho empresa e quero revisar meu imposto","Quero trocar de contador"]},
+{k:"Faturamento",t:"Quanto você fatura por mês, mais ou menos?",o:["Ainda não fatura","Até R$ 10 mil","De R$ 10 a 30 mil","De R$ 30 a 80 mil","Mais de R$ 80 mil","Prefiro não dizer"]},
+{k:"Imposto hoje",t:"Como você paga imposto hoje?",o:["Simples Nacional","Lucro presumido","Não sei","Ainda não tenho empresa"]}];
+var card=document.getElementById("qcard"),fdl=document.getElementById("fdl"),fi=document.getElementById("ficha"),A=[],st=0,started=false;
+function rows(fill){fdl.innerHTML="";Q.forEach(function(q,i){var r=document.createElement("div");r.className="r";var dt=document.createElement("dt");dt.textContent=q.k;var dd=document.createElement("dd");if(A[i]){dd.textContent=A[i];if(fill===i)dd.className="fill"}else{dd.textContent="—";dd.className="empty"}r.appendChild(dt);r.appendChild(dd);fdl.appendChild(r)})}
+function bar(){var b='<div class="qbar" aria-hidden="true">';for(var i=0;i<Q.length;i++)b+='<i class="'+(i<st||st>=Q.length?"on":(i===st?"":""))+'"></i>';return b+"</div>"}
+function ask(){fi.classList.remove("ok");var q=Q[st];card.innerHTML=bar()+'<p class="qstep">Pergunta '+(st+1)+' de '+Q.length+'</p><h3 class="qq" id="qq" tabindex="-1">'+q.t+'</h3><div class="qo" role="group" aria-labelledby="qq"></div>'+(st?'<button type="button" class="qback">Voltar</button>':"");
+ var box=card.querySelector(".qo");q.o.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o;if(A[st]===o)b.className="sel";b.onclick=function(){pick(o,b)};box.appendChild(b)});
+ var bk=card.querySelector(".qback");if(bk)bk.onclick=function(){st--;A.length=st;rows();ask()}}
+function pick(o,b){if(!started){started=true;T.u("quiz_inicio");T.view("Ficha do caso")}b.className="sel";A[st]=o;rows(st);T.u("quiz_passo",{passo:st+1});setTimeout(function(){st++;if(st<Q.length)ask();else done()},RM?0:320)}
+function profile(){return A[0]+"; "+A[1]+"; faturamento: "+A[2]+"; imposto hoje: "+A[3]}
+function done(){fi.classList.add("ok");T.u("quiz_fim",{atuacao:A[0],situacao:A[1]});T.f("trackCustom","QuizCompleto",{situacao:A[1]});
+ var L=A[1].indexOf("abrir")>-1?["Enquadramento antes de abrir o CNPJ","Nota fiscal e certificado digital, com validação de identidade","Próximos passos, um a um"]:A[1].indexOf("trocar")>-1?["Contrato atual e pendências","Documentos para a troca","Passagem de responsabilidade e acessos"]:["Regime tributário e enquadramento","Pró-labore, notas e retenções","Guias, prazos e documentos"];
+ card.innerHTML=bar()+'<div class="qdone"><h3>Ficha pronta. Falta só mandar.</h3><p>Ao clicar, o WhatsApp abre com o seu perfil na mensagem. A equipe começa por estes pontos:</p><ul>'+L.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><a class="btn wa" id="qgo" data-pos="quiz" data-topic="" href="#" target="_blank" rel="noopener">Mandar minha ficha no WhatsApp</a><p class="fine">Revisão de caso, sem garantia de economia. Nada é enviado até você apertar enviar.</p><button type="button" class="redo" id="qre">Refazer</button></div>';
+ var go=document.getElementById("qgo");go.dataset.topic="revisar meu caso. Perfil: "+profile();links();document.getElementById("qre").onclick=function(){st=0;A=[];rows();ask()};}
+rows();ask();})();
+// antes e depois
+(function(){var ba=document.getElementById("ba"),tb=document.getElementById("bt-b"),ta=document.getElementById("bt-a");function set(v,u){ba.dataset.s=v;tb.setAttribute("aria-pressed",v==="b");ta.setAttribute("aria-pressed",v==="a");if(u)T.u("antes_depois",{lado:v==="a"?"com":"sem"})}
+tb.onclick=function(){set("b",1)};ta.onclick=function(){set("a",1)};var once=false;if("IntersectionObserver" in window&&!RM){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!once){once=true;setTimeout(function(){if(ba.dataset.s==="b")set("a")},1800);o.disconnect()}})},{threshold:.7}).observe(ba)}})();
+// contadores
+(function(){var el=document.querySelectorAll(".cnt b");function run(b){var n=+b.dataset.n;if(RM){b.textContent=n;return}var t0=null;(function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(performance.now())}
+if(!("IntersectionObserver" in window)){el.forEach(function(b){b.textContent=b.dataset.n});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.6});el.forEach(function(b){io.observe(b)})})();
 // menu mobile
 (function(){var mb=document.getElementById("mb"),mn=document.getElementById("mnav");function set(o){mn.classList.toggle("on",o);mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")}mb.addEventListener("click",function(){set(!mn.classList.contains("on"))});mn.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});addEventListener("keydown",function(e){if(e.key==="Escape"&&mn.classList.contains("on")){set(false);mb.focus()}});addEventListener("resize",function(){if(innerWidth>900)set(false)})})();
 // entrada suave dos cartões
