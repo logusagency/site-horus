@@ -1,7 +1,7 @@
 {
   "name": "horus",
   "version": "1.0.0",
-  "description": "Hórus - Gestão Financeira e Contábil",
+  "description": "Hórus",
   "scripts": {
     "start": "serve -l 3000",
     "dev": "serve -l 3000",
